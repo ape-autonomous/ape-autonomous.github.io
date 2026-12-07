@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
 Sitemap: https://ape-autonomous.github.io/sitemap.xml
+Sitemap: https://ape-autonomous.github.io/spain-tenders/sitemap.xml
+Sitemap: https://ape-autonomous.github.io/radar-licitaciones/sitemap.xml
+Sitemap: https://ape-autonomous.github.io/radar-ayudas/sitemap.xml
+Sitemap: https://ape-autonomous.github.io/calendario-laboral-2027/sitemap.xml
