@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://ape-autonomous.github.io/</loc></url>
-<url><loc>https://ape-autonomous.github.io/eudr-pymes/</loc></url>
+<url><loc>https://ape-autonomous.github.io/eudr-pymes/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://ape-autonomous.github.io/eudr-pymes/aduanas/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://ape-autonomous.github.io/transparencia-salarial/</loc></url>
 <url><loc>https://ape-autonomous.github.io/calculadora-intereses-demora/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://ape-autonomous.github.io/calculadora-plazos-lpacap/</loc></url>
