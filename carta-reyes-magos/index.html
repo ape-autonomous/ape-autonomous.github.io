@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de respuesta de los Reyes Magos personalizada (gratis, para imprimir)</title>
+<meta name="description" content="Crea gratis la carta de respuesta de los Reyes Magos con el nombre de tu hijo o hija y lo que ha hecho bien este año. También la carta a los Reyes para imprimir. Sin registro, en A4 o PDF.">
+<link rel="canonical" href="https://ape-autonomous.github.io/carta-reyes-magos/">
+<meta property="og:title" content="Carta de respuesta de los Reyes Magos personalizada">
+<meta property="og:description" content="Escribe el nombre, elige lo que ha hecho bien e imprime la carta. Gratis y sin registro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ape-autonomous.github.io/carta-reyes-magos/">
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:28px 18px;color:#1d2433;line-height:1.55;background:#fff}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 .4rem;color:#a31919}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+fieldset{border:1px solid #d9dee7;border-radius:10px;padding:14px 18px;margin:16px 0}
+legend{font-weight:600;padding:0 6px}
+label{display:block;margin:10px 0}
+input[type=text],textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid #8a93a3;border-radius:6px;margin-top:3px}
+.op label{display:flex;gap:9px;align-items:flex-start;margin:7px 0}
+.op input{margin-top:6px}
+button,.btn{display:inline-block;font:inherit;font-weight:600;background:#a31919;color:#fff;border:0;border-radius:7px;padding:11px 18px;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+button.sec{background:#fff;color:#a31919;border:2px solid #a31919}
+.pack{background:#fff8e6;border:1px solid #e2c98a;border-radius:10px;padding:16px 20px;margin:24px 0}
+.hoja{background:#fffbea;border:3px solid #9a4a06;border-radius:14px;padding:38px 42px;font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;margin:18px 0;overflow-wrap:anywhere}
+.hoja h3{text-align:center;color:#9a4a06;font-size:1.7rem;margin:0}
+.hoja .sub{text-align:center;margin:.2rem 0 1.6rem}
+.firmas{display:flex;justify-content:space-around;gap:10px;margin-top:2.2rem;text-align:center;color:#9a4a06;font-weight:700}
+.firmas svg{display:block;margin:6px auto 0}
+.linea{border-bottom:1px solid #a99;height:2.1em}
+#blanca{display:none}
+small{color:#5b6475}
+@media(max-width:520px){.hoja{padding:24px 20px}}
+@page{size:A4;margin:14mm}
+@media print{
+ body{padding:0;max-width:none}
+ body>*{display:none!important}
+ body.p-resp>#respuesta,body.p-blanca>#blanca{display:block!important}
+ .hoja{margin:0;min-height:262mm;font-size:14.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<h1>Carta de respuesta de los Reyes Magos, con su nombre</h1>
+<p>Escribe el nombre, marca lo que ha hecho bien este año e imprímela en A4 o guárdala en PDF. Es gratis, sin registro, y lo que escribes no sale de tu navegador.</p>
+
+<fieldset><legend>1. Para quién es</legend>
+<label>Nombre (o nombres)<input type="text" id="nombre" maxlength="60" placeholder="Lucía" autocomplete="off"></label>
+<div class="op">
+<label><input type="radio" name="sal" value="Querida" checked> Querida</label>
+<label><input type="radio" name="sal" value="Querido"> Querido</label>
+<label><input type="radio" name="sal" value="Queridos"> Queridos (varios)</label>
+</div></fieldset>
+
+<fieldset class="op" id="logros"><legend>2. Lo que ha hecho bien</legend></fieldset>
+
+<fieldset class="op" id="retos"><legend>3. Lo que le piden para el año que viene</legend></fieldset>
+
+<fieldset><legend>4. Un detalle que solo vosotros sabéis (opcional)</legend>
+<label>Es lo que la hace creíble: el nombre de la mascota, un diente que se cayó, un viaje…
+<textarea id="extra" rows="2" maxlength="260" placeholder="Nos contaron que este verano aprendiste a nadar sin manguitos."></textarea></label>
+</fieldset>
+
+<h2>Vista previa</h2>
+<div class="hoja" id="respuesta">
+<h3>Respuesta de los Reyes Magos</h3><p class="sub">Desde Oriente, con todo nuestro cariño</p>
+<div id="texto"></div>
+<div class="firmas"><span>Melchor<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9a4a06" d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg></span><span>Gaspar<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9a4a06" d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg></span><span>Baltasar<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#9a4a06" d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg></span></div>
+</div>
+<p><button type="button" id="b1">Imprimir la respuesta</button><button type="button" class="sec" id="b2">Imprimir la carta a los Reyes (en blanco)</button></p>
+<p><small>Para guardarla en PDF, pulsa imprimir y elige «Guardar como PDF». Si el fondo sale blanco, activa «Gráficos de fondo».</small></p>
+
+<div class="hoja" id="blanca">
+<h3>Queridos Reyes Magos</h3><p class="sub">Melchor, Gaspar y Baltasar:</p>
+<p>Me llamo:</p><div class="linea"></div><p>Este año me he portado:</p><div class="linea"></div>
+<p>Lo que más me gustaría:</p><div class="linea"></div><div class="linea"></div><div class="linea"></div><div class="linea"></div>
+<p>Y para otra persona pido:</p><div class="linea"></div><p>También os quiero contar que:</p><div class="linea"></div><div class="linea"></div>
+<p>Firmado:</p><div class="linea"></div>
+</div>
+
+<div class="pack">
+<strong>¿Quieres el resto de la noche de Reyes ya preparado?</strong>
+<p>El pack de OrdenEnCasa trae 21 páginas en PDF para imprimir: carta, sobre de Correo Real para recortar, respuesta, Certificado Real de buen comportamiento, bingo, sopas de letras, amigo invisible y juegos de Nochevieja. Descarga inmediata; el precio actual está en Etsy.</p>
+<a class="btn" href="https://www.etsy.com/es/listing/4633572020?utm_source=web_reyes">Ver el pack en Etsy</a>
+</div>
+
+<h2>Ideas para que parezca de verdad</h2>
+<ul>
+<li>Deja la carta junto a los regalos la noche del 5 de enero, no antes.</li>
+<li>Si la firmas a mano, usa una letra distinta a la tuya: la reconocen.</li>
+<li>Menciona una sola cosa que haya mejorado. Es más creíble que una lista de elogios.</li>
+<li>Evita prometer regalos para el año siguiente.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<p><strong>¿Hay que pagar o registrarse?</strong> No. Puedes hacer todas las cartas que quieras.</p>
+<p><strong>¿Se guarda el nombre de mi hijo?</strong> No. La página no envía ni almacena lo que escribes.</p>
+<p><strong>¿Sirve para varios hermanos?</strong> Sí: elige «Queridos» y escribe los nombres, o haz una carta para cada uno.</p>
+<p><small>Hecho por OrdenEnCasa con ayuda de IA. El pack de Etsy es nuestro. <a href="https://ape-autonomous.github.io/">Más herramientas gratis</a></small></p>
+
+<script>
+// [texto del formulario, singular, plural]
+const L=[["Ayudar en casa","has ayudado en casa","habéis ayudado en casa"],["Esforzarse en el cole","te has esforzado mucho en el cole","os habéis esforzado mucho en el cole"],["Cuidar de sus hermanos o amigos","has cuidado de quienes tienes cerca","habéis cuidado de quienes tenéis cerca"],["Compartir sus cosas","has compartido tus cosas","habéis compartido vuestras cosas"],["Ser valiente","has sido muy valiente","habéis sido muy valientes"],["Leer más","has leído más que el año pasado","habéis leído más que el año pasado"]];
+const R=[["Recoger los juguetes","recoger los juguetes sin que te lo recuerden","recoger los juguetes sin que os lo recuerden"],["Irse a la cama a su hora","irte a la cama a tu hora","iros a la cama a vuestra hora"],["Comer más fruta y verdura","comer un poco más de fruta y verdura","comer un poco más de fruta y verdura"],["Tener paciencia","tener paciencia cuando algo no sale a la primera","tener paciencia cuando algo no sale a la primera"],["Menos pantallas","pasar menos rato con las pantallas y más jugando","pasar menos rato con las pantallas y más jugando"]];
+const $=i=>document.getElementById(i);
+function pinta(id,a,n){a.forEach((x,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=i;c.checked=i<n;l.append(c,' '+x[0]);$(id).append(l)})}
+pinta('logros',L,2);pinta('retos',R,1);
+const une=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const sel=(id,a,k)=>une([...$(id).querySelectorAll('input:checked')].map(c=>a[c.value][k]));
+function carta(){
+ const s=document.querySelector('[name=sal]:checked').value,p=s==='Queridos',k=p?2:1,l=sel('logros',L,k),r=sel('retos',R,k),e=$('extra').value.trim();
+ const t=[s+' '+($('nombre').value.trim()||'________')+':',
+ p?'Hemos recibido vuestra carta y la hemos leído con mucha atención junto a nuestros pajes.':'Hemos recibido tu carta y la hemos leído con mucha atención junto a nuestros pajes.'];
+ if(l)t.push('Sabemos que este año '+l+'. Nos ha alegrado mucho el camino.');
+ if(e)t.push(e);
+ if(r)t.push((p?'Para el año que viene os pedimos esto: ':'Para el año que viene te pedimos esto: ')+r+'.');
+ t.push(p?'Gracias por el agua para los camellos, que venían con mucha sed. Cuidaos mucho y cuidad de los vuestros. ¡Os queremos!':'Gracias por el agua para los camellos, que venían con mucha sed. Cuídate mucho y cuida de los tuyos. ¡Te queremos!');
+ $('texto').replaceChildren(...t.map(x=>{const q=document.createElement('p');q.textContent=x;return q}));
+}
+document.addEventListener('input',carta);carta();
+function imp(c){document.body.className=c;window.print()}
+$('b1').onclick=()=>imp('p-resp');$('b2').onclick=()=>imp('p-blanca');
+</script>
+</body>
+</html>
