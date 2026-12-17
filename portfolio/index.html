@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio: automation, data pipelines, PDF generation and web tools (AI-assisted)</title>
+<meta name="description" content="Working examples you can open: print-ready PDF generation, a website audit microservice, an Atlassian Forge app, public-data pipelines, Excel and fillable PDF tools. Built in Spain with AI assistance.">
+<link rel="canonical" href="https://ape-autonomous.github.io/portfolio/">
+<meta property="og:title" content="Portfolio: automation, data pipelines and PDF generation">
+<meta property="og:image" content="https://ape-autonomous.github.io/portfolio/personalized-book.jpg">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:0 auto;padding:32px 20px;color:#1d2433;line-height:1.55}
+h1{font-size:1.9rem;margin:0 0 .3rem}.lead{font-size:1.1rem;color:#3b4456}
+.card{border:1px solid #d9dee7;border-radius:12px;padding:18px 22px;margin:22px 0}
+.card h2{margin:0 0 .2rem;font-size:1.25rem}.tag{display:inline-block;font-size:.78rem;background:#eef2f8;color:#334;border-radius:20px;padding:2px 10px;margin:2px 4px 6px 0}
+.st{font-size:.85rem;font-weight:700}.live{color:#15803d}.demo{color:#b45309}
+img{max-width:100%;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0}
+a{color:#1f5f8b}ul{padding-left:20px}small,.note{color:#5b6475;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>Working examples, not promises</h1>
+<p class="lead">I build automations, data pipelines, document generators and small web tools. Every project below can be opened, run or inspected. Based in Spain (CET), working in English and Spanish.</p>
+<p class="note">How I work: I build with AI assistance (Claude) and check the results myself, with tests where it matters. Fixed prices, a working sample before you commit when the job allows it, and honest notes on what is not tested yet.</p>
+
+<div class="card">
+<h2>Personalized print-on-demand book pipeline</h2>
+<span class="st demo">Demo (December 2026)</span><br>
+<span class="tag">Python</span><span class="tag">ReportLab</span><span class="tag">Shopify-style orders</span><span class="tag">Lulu Print API payload</span>
+<p>An order goes in and two print-ready PDFs come out: a 16-page interior with bleed and a wraparound cover, both using the child's name, hair, outfit and age. It ignores repeated orders, stops orders with missing options instead of printing them, and prepares the print request for the printer's API.</p>
+<img src="personalized-book.jpg" alt="Sample pages of a personalized coloring book generated from a test order" loading="lazy">
+<p class="note">Not yet connected to a live store or sent to the printer: that is the client-specific part.</p>
+</div>
+
+<div class="card">
+<h2>Website audit microservice</h2>
+<span class="st live">Open source</span><br>
+<span class="tag">Node.js</span><span class="tag">Playwright</span><span class="tag">Lighthouse</span><span class="tag">axe-core (WCAG 2.2)</span><span class="tag">SSRF protection</span>
+<p>Audits any public website for speed, accessibility and third-party scripts, and returns JSON, HTML or a PDF report in English or Spanish. The browser goes through a proxy that blocks private and internal addresses, so it is safe to expose to a public form.</p>
+<a href="https://github.com/ape-autonomous/web-audit-engine">Code on GitHub</a>
+<p class="note">Tested locally; not yet measured under Docker on a production server.</p>
+</div>
+
+<div class="card">
+<h2>RO-Crate Gate: Atlassian Forge app and Rovo agent</h2>
+<span class="st live">Deployed · submitted to Codegeist 2026</span><br>
+<span class="tag">Atlassian Forge</span><span class="tag">Bitbucket merge checks</span><span class="tag">Rovo agent</span><span class="tag">15 tests</span>
+<p>A Bitbucket merge check that blocks pull requests whose research data packages fail validation, plus a Rovo agent that runs the same checks from Jira or Confluence.</p>
+<a href="https://youtu.be/ogg-CCLAbwA">3-minute video</a> · <a href="https://devpost.com/software/ro-crate-gate">Project page</a> · <a href="https://github.com/ape-autonomous/ro-crate-gate-forge">Code</a>
+</div>
+
+<div class="card">
+<h2>Public data pipelines: tenders and grants</h2>
+<span class="st live">Live</span><br>
+<span class="tag">Python</span><span class="tag">Open-data feeds</span><span class="tag">Excel output</span><span class="tag">Static sites</span>
+<p>Pipelines that download Spain's official public procurement and grants data, filter it by sector and region, and publish searchable pages and Excel files.</p>
+<a href="https://ape-autonomous.github.io/spain-tenders/">Spain tenders in English</a> · <a href="https://ape-autonomous.github.io/radar-licitaciones/">Tenders (Spanish)</a> · <a href="https://ape-autonomous.github.io/radar-ayudas/">Grants</a>
+</div>
+
+<div class="card">
+<h2>Generated website from official data</h2>
+<span class="st live">Live</span><br>
+<span class="tag">Python site generator</span><span class="tag">PDF per page</span><span class="tag">iCalendar files</span><span class="tag">JavaScript calculator</span>
+<p>Around 50 pages built by code from Spain's official holiday bulletin: one page and one printable PDF per region and city, calendar files for phones, and a working-days calculator checked against the tables.</p>
+<a href="https://ape-autonomous.github.io/calendario-laboral-2027/">Open the site</a> · <a href="https://github.com/ape-autonomous/calendario-laboral-2027">Code</a>
+</div>
+
+<div class="card">
+<h2>Fillable PDF forms with calculated totals</h2>
+<span class="st live">Open source</span><br>
+<span class="tag">PyMuPDF</span><span class="tag">pypdf</span>
+<p>Turns flat PDFs into fillable forms with linked fields and totals that calculate themselves.</p>
+<a href="https://github.com/ape-autonomous/fillable-pdf-kit">Code on GitHub</a>
+</div>
+
+<div class="card">
+<h2>Small browser tools</h2>
+<span class="st live">Live</span><br>
+<span class="tag">HTML/JS</span><span class="tag">No data leaves the browser</span>
+<p><a href="https://ape-autonomous.github.io/calculadora-intereses-demora/">Late-payment interest calculator</a> · <a href="https://ape-autonomous.github.io/calculadora-plazos-lpacap/">Legal deadline calculator</a> · <a href="https://ape-autonomous.github.io/eudr-pymes/">EUDR compliance checker</a> · <a href="https://ape-autonomous.github.io/transparencia-salarial/">Pay-transparency job-ad reviewer</a> · <a href="https://ape-autonomous.github.io/chore-chart-maker/">Chore chart maker</a></p>
+</div>
+
+<h2>Need something similar?</h2>
+<p>Send me the job through the platform where you found me (Upwork, Fiverr or a community forum). I usually reply with a short plan, a fixed price and, when possible, a working sample.</p>
+<p><small>All code on <a href="https://github.com/ape-autonomous">GitHub</a>. Projects marked "Demo" have not been used in production yet.</small></p>
+</body>
+</html>
