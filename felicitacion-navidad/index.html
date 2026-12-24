@@ -84,7 +84,7 @@ function pinta(t){
  x.globalAlpha=ap(d);x.fillStyle='#fde68a';x.font='italic 46px Georgia';if(st.d.trim())x.fillText('— '+st.d.trim(),W/2,Math.min(y+26,880));
  x.globalAlpha=1;arbol(W/2,1180,.82);
  const luces=['#ef4444','#fbbf24','#38bdf8','#fff'];
- for(let i=0;i<22;i++){const f=(i*.618)%1,yy=1150-f*230,an=(1-f)*105;x.fillStyle=luces[(i+Math.floor(t*3))%4];x.beginPath();x.arc(W/2+((i*.379)%1*2-1)*an,yy,6,0,7);x.fill()}
+ for(let i=0;i<22;i++){const f=(i*.618)%1,yy=1150-f*230,an=(1-f)*105;x.fillStyle=luces[(i+Math.floor(t*3))%4];x.beginPath();x.arc(W/2+(Math.abs(Math.sin(i*12.9898)*43758.5453)%1*2-1)*an,yy,6,0,7);x.fill()}
  estrella(W/2,1180-.82*262,24+3*Math.sin(t*4),'#fbbf24');
  x.fillStyle='rgba(255,255,255,.75)';x.font='24px system-ui';x.fillText('Crea la tuya: ape-autonomous.github.io/felicitacion-navidad',W/2,1250);
 }
