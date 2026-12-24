@@ -30,6 +30,7 @@ small{color:#94a3b8;display:block;margin:12px 0;text-align:center}[hidden]{displ
 <main>
 <h1 id="h">Felicita con su nombre 🎄</h1>
 <canvas id="c" width="720" height="1280" aria-label="Tu felicitación"></canvas>
+<button class="s" id="resp" hidden>💌 Devolverle una</button>
 <button class="p" id="mia" hidden>✨ Crear la mía (gratis)</button>
 <section id="f">
 <label for="para">¿Para quién es?</label><input id="para" maxlength="24" placeholder="Mamá, Laura, abuelo Pepe…">
@@ -120,11 +121,12 @@ $('vid').onclick=()=>{
  rec.onstop=()=>{const nom='felicitacion-navidad.'+(tipo.includes('mp4')?'mp4':'webm'),blob=new Blob(trozos,{type:tipo}),file=new File([blob],nom,{type:tipo.split(';')[0]});grabando=false;if(navigator.canShare&&navigator.canShare({files:[file]})){listo=file;$('vid').textContent='📤 Vídeo listo: toca para enviarlo'}else{baja(blob,nom);$('vid').textContent='🎬 Descargar en vídeo'}};
  reinicia();rec.start();setTimeout(()=>rec.stop(),8000);
 };
-$('mia').onclick=()=>{history.replaceState(null,'',location.pathname);$('mia').hidden=true;$('f').hidden=false;$('h').textContent='Ahora la tuya 🎄';st={p:'',d:'',q:'familia',r:'',v:Math.floor(Math.random()*27)};reinicia();$('para').focus()};
+$('resp').onclick=()=>{const a=st.p,b=st.d,q=st.q;$('mia').onclick();st.p=b;st.d=a;st.q=q;$('para').value=b;$('de').value=a;$('quien').value=q;$('rec').value='';$('rec').focus()};
+$('mia').onclick=()=>{$('resp').hidden=true;history.replaceState(null,'',location.pathname);$('mia').hidden=true;$('f').hidden=false;$('h').textContent='Ahora la tuya 🎄';st={p:'',d:'',q:'familia',r:'',v:Math.floor(Math.random()*27)};reinicia();$('para').focus()};
 function carga(){
  if(location.hash.length<2)return;
  try{const [p,d,q,r,v]=dec(location.hash.slice(1));st={p:String(p).slice(0,24),d:String(d).slice(0,28),q:T[q]?q:'familia',r:String(r).slice(0,90),v:Math.abs(v|0)%27};
- $('f').hidden=true;$('mia').hidden=false;$('h').textContent='Tienes una felicitación 🎁';reinicia()}catch(e){}
+ $('f').hidden=true;$('mia').hidden=false;$('resp').hidden=!st.d.trim();if(st.d.trim())$('resp').textContent='💌 Devolverle una a '+st.d.trim();$('h').textContent='Tienes una felicitación 🎁';reinicia()}catch(e){}
 }
 addEventListener('hashchange',carga);carga();requestAnimationFrame(bucle);
 </script>
