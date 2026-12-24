@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free personalised Christmas card with their name, as video or image</title>
+<meta name="description" content="Make a unique Christmas card in one minute, with their name and a memory of yours. Video and image for WhatsApp. Free, no sign-up.">
+<link rel="canonical" href="https://ape-autonomous.github.io/christmas-card/">
+<meta property="og:title" content="You have a Christmas card 🎄">
+<meta property="og:description" content="Open it. Then make yours in one minute, with their name.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ape-autonomous.github.io/christmas-card/portada.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1f3a;color:#fff;line-height:1.45}
+main{max-width:460px;margin:0 auto;padding:14px}h1{font-family:Georgia,serif;font-size:1.55rem;margin:8px 0;text-align:center}
+canvas{width:100%;height:auto;border-radius:18px;display:block;background:#0b1f3a;box-shadow:0 8px 30px #0008}
+label{display:block;margin:10px 0 4px;font-size:.9rem;color:#cbd5e1}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:0;font-size:1rem;font-family:inherit}
+button,a.b{display:block;width:100%;margin:9px 0 0;padding:14px;border:0;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.p{background:#22c55e;color:#052e16}.s{background:#fbbf24;color:#451a03}.t{background:#1e3a5f;color:#fff}
+.box{background:#132c4f;border-radius:14px;padding:12px;margin:14px 0}.box a{color:#fde68a}
+small{color:#94a3b8;display:block;margin:12px 0;text-align:center}[hidden]{display:none!important}
+</style>
+<link rel="alternate" hreflang="es" href="https://ape-autonomous.github.io/felicitacion-navidad/">
+<link rel="alternate" hreflang="en" href="https://ape-autonomous.github.io/christmas-card/">
+<link rel="alternate" hreflang="pt" href="https://ape-autonomous.github.io/cartao-de-natal/">
+<link rel="alternate" hreflang="fr" href="https://ape-autonomous.github.io/carte-de-noel/">
+</head>
+<body>
+<main>
+<h1 id="h">Send a card with their name 🎄</h1>
+<canvas id="c" width="720" height="1280" aria-label="Tu felicitación"></canvas>
+<button class="p" id="mia" hidden>✨ Make mine (free)</button>
+<section id="f">
+<label for="para">Who is it for?</label><input id="para" maxlength="24" placeholder="Mum, Laura, Grandpa Joe…">
+<label for="de">From?</label><input id="de" maxlength="28" placeholder="Your name">
+<label for="quien">You are</label>
+<select id="quien"><option value="familia">Family</option><option value="pareja">Partner</option><option value="amistad">Friends</option><option value="trabajo">Work</option><option value="lejos">Someone far away</option></select>
+<label for="rec">A memory or something only you two get (this makes it unique)</label>
+<textarea id="rec" rows="2" maxlength="90" placeholder="Sunday roast, that trip to the coast…"></textarea>
+<button class="t" id="otra">🔄 Another message</button>
+<button class="p" id="env">📲 Send on WhatsApp</button>
+<button class="s" id="vid">🎬 Download video</button>
+<button class="t" id="img">🖼️ Download image</button>
+<button class="t" id="cop">🔗 Copy link</button>
+</section>
+<a class="b s" href="https://conchamiguel.gumroad.com/l/klvcey?utm_source=en" rel="noopener">💛 Liked it? Support us: 8 printable cards (from €1)</a>
+<small>What you type stays in your browser and in the link you share. Made with the help of AI.</small>
+<p id="idiomas" style="text-align:center">🌍 Other languages: <a style="color:#fde68a" href="https://ape-autonomous.github.io/felicitacion-navidad/">Español</a> · <a style="color:#fde68a" href="https://ape-autonomous.github.io/cartao-de-natal/">Português</a> · <a style="color:#fde68a" href="https://ape-autonomous.github.io/carte-de-noel/">Français</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id), C=$('c'), x=C.getContext('2d'), W=720, H=1280;
+const BASE='https://ape-autonomous.github.io/christmas-card/';
+const T={
+familia:{"a": ["At home, Christmas has your name on it.", "There is family, and then there is you.", "If you are there, it is Christmas."], "r": ["And every time I think of {r}, I smile.", "May we never run out of {r}.", "I keep {r} like a present."], "b": ["Merry Christmas. I love you lots.", "May 2027 bring us together more often.", "Merry Christmas and a long, long hug."]},
+pareja:{"a": ["I already have my favourite present: you.", "With you, even the cold feels nice.", "Another Christmas by your side. Lucky me."], "r": ["I would go back to {r} a thousand times.", "I close my eyes and see {r}.", "The two of us taste like {r}."], "b": ["Merry Christmas, love.", "May 2027 be ours.", "I love you. Today and in January too."]},
+amistad:{"a": ["Some friendships do not need a calendar.", "We may not talk every day, but you are there.", "One of the best things of my year: you."], "r": ["Nobody else gets the thing about {r}.", "We still have to repeat {r}.", "I still laugh about {r}."], "b": ["Merry Christmas. I owe you a hug.", "More of us in 2027, no excuses.", "Happy holidays, legend."]},
+trabajo:{"a": ["Work is better with people like you.", "Thank you for this year, truly.", "Some people make hard things easy."], "r": ["{r} will go down in history.", "We survived {r}. Together.", "From this year I am keeping {r}."], "b": ["Happy holidays and a great 2027.", "Rest well, you have earned it.", "Merry Christmas to you and yours."]},
+lejos:{"a": ["Distance knows nothing about Christmas Eve.", "Today there is a chair with your name on it.", "Wherever you are, today you are here."], "r": ["I bring you home by remembering {r}.", "I miss {r}, and you even more.", "Save me a place for {r}."], "b": ["Merry Christmas. Come back soon.", "A hug that reaches all the way there.", "May 2027 bring us closer."]}};
+let st={p:'',d:'',q:'familia',r:'',v:Math.floor(Math.random()*27)}, t0=performance.now();
+const nieve=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.5,v:30+Math.random()*70,f:Math.random()*6}));
+
+function partes(){const k=T[st.q]||T.familia,v=st.v;const o=[k.a[v%3]];if(st.r.trim())o.push(k.r[Math.floor(v/3)%3].replace('{r}',st.r.trim().replace(/[.!]+$/,'')));o.push(k.b[Math.floor(v/9)%3]);return o}
+function lineas(txt,max){const out=[];let l='';for(const w of txt.split(/\s+/)){const n=l?l+' '+w:w;if(x.measureText(n).width>max&&l){out.push(l);l=w}else l=n}if(l)out.push(l);return out}
+function estrella(cx,cy,r,col){x.fillStyle=col;x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;x.lineTo(cx+q*Math.cos(a),cy+q*Math.sin(a))}x.closePath();x.fill()}
+function arbol(cx,base,s){x.fillStyle='#5b3716';x.fillRect(cx-14*s,base-30*s,28*s,40*s);
+ [[150,120,0],[120,105,75],[88,95,140]].forEach(([an,al,y])=>{x.fillStyle='#166534';x.beginPath();x.moveTo(cx-an*s,base-(30+y)*s);x.lineTo(cx,base-(30+y+al)*s);x.lineTo(cx+an*s,base-(30+y)*s);x.closePath();x.fill()});}
+function pinta(t){
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#081a33');g.addColorStop(1,'#5b0f24');x.fillStyle=g;x.fillRect(0,0,W,H);
+ nieve.forEach(n=>{x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc((n.x+Math.sin(t+n.f)*14+W)%W,(n.y+n.v*t)%H,n.r,0,7);x.fill()});
+ x.textAlign='center';
+ const nombre=st.p.trim()||'For you';
+ const ap=d=>Math.max(0,Math.min(1,(t-d)/.8));
+ x.globalAlpha=ap(.1);x.fillStyle='#fde68a';x.font='italic 40px Georgia';x.fillText(st.p.trim()?'Merry Christmas,':'Merry Christmas',W/2,130);
+ let s=104;x.font=`bold ${s}px Georgia`;while(x.measureText(nombre).width>W-70&&s>40){s-=4;x.font=`bold ${s}px Georgia`}
+ x.fillStyle='#fff';x.fillText(nombre,W/2,245);
+ let y=350,d=.9;x.font='42px Georgia';
+ partes().forEach(p=>{x.globalAlpha=ap(d);x.fillStyle='#f8fafc';lineas(p,W-110).forEach(l=>{x.fillText(l,W/2,y);y+=56});y+=24;d+=.9});
+ x.globalAlpha=ap(d);x.fillStyle='#fde68a';x.font='italic 46px Georgia';if(st.d.trim())x.fillText('— '+st.d.trim(),W/2,Math.min(y+26,880));
+ x.globalAlpha=1;arbol(W/2,1180,.82);
+ const luces=['#ef4444','#fbbf24','#38bdf8','#fff'];
+ for(let i=0;i<22;i++){const f=(i*.618)%1,yy=1150-f*230,an=(1-f)*105;x.fillStyle=luces[(i+Math.floor(t*3))%4];x.beginPath();x.arc(W/2+(Math.abs(Math.sin(i*12.9898)*43758.5453)%1*2-1)*an,yy,6,0,7);x.fill()}
+ estrella(W/2,1180-.82*262,24+3*Math.sin(t*4),'#fbbf24');
+ x.fillStyle='rgba(255,255,255,.75)';x.font='24px system-ui';x.fillText('Make yours: ape-autonomous.github.io/christmas-card',W/2,1250);
+}
+let grabando=false,listo=null;
+function bucle(now){pinta((now-t0)/1000);requestAnimationFrame(bucle)}
+function reinicia(){t0=performance.now()}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const enlace=()=>BASE+'#'+enc([st.p,st.d,st.q,st.r,st.v]);
+const texto=()=>`🎄 ${st.p.trim()?st.p.trim()+', ':''}I have a Christmas card for you. Open it:`;
+function lee(){st.p=$('para').value;st.d=$('de').value;st.q=$('quien').value;st.r=$('rec').value}
+['para','de','quien','rec'].forEach(i=>$(i).addEventListener('input',()=>{lee();if(listo){listo=null;$('vid').textContent='🎬 Download video'}t0=performance.now()-6000}));
+$('otra').onclick=()=>{st.v=(st.v+10)%27;reinicia();C.scrollIntoView({behavior:'smooth'})};
+function baja(blob,nombre){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();a.remove()}
+const foto=()=>new Promise(res=>{pinta(8);C.toBlob(res,'image/jpeg',.92)});
+$('img').onclick=async()=>baja(await foto(),'christmas-card.jpg');
+$('env').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(texto()+' '+enlace()),'_blank')};
+$('cop').onclick=async()=>{try{await navigator.clipboard.writeText(enlace());$('cop').textContent='✅ Link copied'}catch(e){prompt('Copy the link:',enlace())}};
+$('vid').onclick=()=>{
+ if(listo){navigator.share({files:[listo],text:texto()+' '+enlace()}).catch(()=>{});return}
+ if(grabando)return;
+ const tipo=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+ if(!tipo||!C.captureStream){$('vid').textContent='This phone cannot record video: use the image';return}
+ grabando=true;$('vid').textContent='⏺ Recording 8 seconds…';C.scrollIntoView({behavior:'smooth'});
+ const rec=new MediaRecorder(C.captureStream(30),{mimeType:tipo,videoBitsPerSecond:4e6}),trozos=[];
+ rec.ondataavailable=e=>trozos.push(e.data);
+ rec.onstop=()=>{const nom='christmas-card.'+(tipo.includes('mp4')?'mp4':'webm'),blob=new Blob(trozos,{type:tipo}),file=new File([blob],nom,{type:tipo.split(';')[0]});grabando=false;if(navigator.canShare&&navigator.canShare({files:[file]})){listo=file;$('vid').textContent='📤 Video ready: tap to send'}else{baja(blob,nom);$('vid').textContent='🎬 Download video'}};
+ reinicia();rec.start();setTimeout(()=>rec.stop(),8000);
+};
+$('mia').onclick=()=>{history.replaceState(null,'',location.pathname);$('mia').hidden=true;$('f').hidden=false;$('h').textContent='Now yours 🎄';st={p:'',d:'',q:'familia',r:'',v:Math.floor(Math.random()*27)};reinicia();$('para').focus()};
+function carga(){
+ if(location.hash.length<2)return;
+ try{const [p,d,q,r,v]=dec(location.hash.slice(1));st={p:String(p).slice(0,24),d:String(d).slice(0,28),q:T[q]?q:'familia',r:String(r).slice(0,90),v:Math.abs(v|0)%27};
+ $('f').hidden=true;$('mia').hidden=false;$('h').textContent='You have a card 🎁';reinicia()}catch(e){}
+}
+addEventListener('hashchange',carga);carga();requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
