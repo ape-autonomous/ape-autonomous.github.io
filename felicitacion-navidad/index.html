@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felicitación de Navidad personalizada gratis: con su nombre, en vídeo e imagen</title>
+<meta name="description" content="Crea en un minuto una felicitación de Navidad única, con su nombre y un recuerdo vuestro. Vídeo e imagen para WhatsApp. Gratis y sin registro.">
+<link rel="canonical" href="https://ape-autonomous.github.io/felicitacion-navidad/">
+<meta property="og:title" content="Tienes una felicitación de Navidad 🎄">
+<meta property="og:description" content="Ábrela. Y crea la tuya en un minuto, con su nombre.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ape-autonomous.github.io/felicitacion-navidad/portada.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1f3a;color:#fff;line-height:1.45}
+main{max-width:460px;margin:0 auto;padding:14px}h1{font-family:Georgia,serif;font-size:1.55rem;margin:8px 0;text-align:center}
+canvas{width:100%;height:auto;border-radius:18px;display:block;background:#0b1f3a;box-shadow:0 8px 30px #0008}
+label{display:block;margin:10px 0 4px;font-size:.9rem;color:#cbd5e1}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:0;font-size:1rem;font-family:inherit}
+button,a.b{display:block;width:100%;margin:9px 0 0;padding:14px;border:0;border-radius:12px;font-size:1.05rem;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.p{background:#22c55e;color:#052e16}.s{background:#fbbf24;color:#451a03}.t{background:#1e3a5f;color:#fff}
+.box{background:#132c4f;border-radius:14px;padding:12px;margin:14px 0}.box a{color:#fde68a}
+small{color:#94a3b8;display:block;margin:12px 0;text-align:center}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1 id="h">Felicita con su nombre 🎄</h1>
+<canvas id="c" width="720" height="1280" aria-label="Tu felicitación"></canvas>
+<button class="p" id="mia" hidden>✨ Crear la mía (gratis)</button>
+<section id="f">
+<label for="para">¿Para quién es?</label><input id="para" maxlength="24" placeholder="Mamá, Laura, abuelo Pepe…">
+<label for="de">¿De parte de quién?</label><input id="de" maxlength="28" placeholder="Tu nombre">
+<label for="quien">Qué sois</label>
+<select id="quien"><option value="familia">Familia</option><option value="pareja">Pareja</option><option value="amistad">Amistad</option><option value="trabajo">Trabajo</option><option value="lejos">Alguien que está lejos</option></select>
+<label for="rec">Un recuerdo o algo muy vuestro (es lo que la hace única)</label>
+<textarea id="rec" rows="2" maxlength="90" placeholder="las croquetas del domingo, el viaje a Cudillero…"></textarea>
+<button class="t" id="otra">🔄 Otro texto</button>
+<button class="p" id="env">📲 Enviar por WhatsApp</button>
+<button class="s" id="vid">🎬 Descargar en vídeo</button>
+<button class="t" id="img">🖼️ Descargar imagen</button>
+<button class="t" id="cop">🔗 Copiar enlace</button>
+</section>
+<div class="box">🎁 <b>¿Hay peques que esperan a los Reyes?</b> <a href="https://ape-autonomous.github.io/fichas-reyes-magos/">Fichas para imprimir: 5 gratis y el cuaderno completo</a>.<br>💝 <b>¿Te falta un regalo?</b> <a href="https://ape-autonomous.github.io/love-coupon-maker/regalo-ultima-hora/">Vales listos en 2 minutos</a>.</div>
+<small>Lo que escribes se queda en tu navegador y en el enlace que tú compartas. Hecho con ayuda de IA · OrdenEnCasa</small>
+</main>
+<script>
+const $=id=>document.getElementById(id), C=$('c'), x=C.getContext('2d'), W=720, H=1280;
+const BASE='https://ape-autonomous.github.io/felicitacion-navidad/';
+const T={
+familia:{a:["En casa la Navidad tiene tu nombre.","Hay familia que toca, y luego estás tú.","Da igual cuántos seamos: si estás, es Navidad."],
+ r:["Y cada vez que pienso en {r}, sonrío.","Que no nos falten nunca {r}.","Guardo {r} como un regalo."],
+ b:["Feliz Navidad. Te quiero mucho.","Que 2027 nos junte más veces.","Feliz Navidad y un abrazo de los largos."]},
+pareja:{a:["Mi regalo favorito ya lo tengo: eres tú.","Contigo hasta el frío apetece.","Otra Navidad a tu lado, qué suerte la mía."],
+ r:["Volvería mil veces a {r}.","Si cierro los ojos, veo {r}.","Lo nuestro sabe a {r}."],
+ b:["Feliz Navidad, amor.","Que 2027 sea nuestro.","Te quiero. Hoy y en enero también."]},
+amistad:{a:["Hay amistades que no necesitan calendario.","Aunque no hablemos cada día, estás.","De lo mejor de mi año: tú."],
+ r:["Nadie más entiende lo de {r}.","Pendiente queda repetir {r}.","Me río todavía con {r}."],
+ b:["Feliz Navidad. Te debo un abrazo.","En 2027 nos vemos más, sin excusas.","Felices fiestas, crack."]},
+trabajo:{a:["Trabajar es mejor cuando se hace con gente así.","Gracias por este año, de verdad.","Hay personas que hacen fácil lo difícil."],
+ r:["Para la historia queda {r}.","Sobrevivimos a {r}. Juntos.","Me llevo de 2026 {r}."],
+ b:["Felices fiestas y feliz 2027.","Que descanses, te lo has ganado.","Feliz Navidad para ti y los tuyos."]},
+lejos:{a:["La distancia no sabe de Nochebuena.","Hoy hay una silla que lleva tu nombre.","Estés donde estés, hoy estás aquí."],
+ r:["Te traigo a casa recordando {r}.","Echo de menos {r}, y a ti más.","Guárdame sitio para {r}."],
+ b:["Feliz Navidad. Vuelve pronto.","Un abrazo que llega hasta allí.","Que 2027 nos ponga cerca."]}};
+let st={p:'',d:'',q:'familia',r:'',v:Math.floor(Math.random()*27)}, t0=performance.now();
+const nieve=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.5,v:30+Math.random()*70,f:Math.random()*6}));
+
+function partes(){const k=T[st.q]||T.familia,v=st.v;const o=[k.a[v%3]];if(st.r.trim())o.push(k.r[Math.floor(v/3)%3].replace('{r}',st.r.trim().replace(/[.!]+$/,'')));o.push(k.b[Math.floor(v/9)%3]);return o}
+function lineas(txt,max){const out=[];let l='';for(const w of txt.split(/\s+/)){const n=l?l+' '+w:w;if(x.measureText(n).width>max&&l){out.push(l);l=w}else l=n}if(l)out.push(l);return out}
+function estrella(cx,cy,r,col){x.fillStyle=col;x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;x.lineTo(cx+q*Math.cos(a),cy+q*Math.sin(a))}x.closePath();x.fill()}
+function arbol(cx,base,s){x.fillStyle='#5b3716';x.fillRect(cx-14*s,base-30*s,28*s,40*s);
+ [[150,120,0],[120,105,75],[88,95,140]].forEach(([an,al,y])=>{x.fillStyle='#166534';x.beginPath();x.moveTo(cx-an*s,base-(30+y)*s);x.lineTo(cx,base-(30+y+al)*s);x.lineTo(cx+an*s,base-(30+y)*s);x.closePath();x.fill()});}
+function pinta(t){
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#081a33');g.addColorStop(1,'#5b0f24');x.fillStyle=g;x.fillRect(0,0,W,H);
+ nieve.forEach(n=>{x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.arc((n.x+Math.sin(t+n.f)*14+W)%W,(n.y+n.v*t)%H,n.r,0,7);x.fill()});
+ x.textAlign='center';
+ const nombre=st.p.trim()||'Para ti';
+ const ap=d=>Math.max(0,Math.min(1,(t-d)/.8));
+ x.globalAlpha=ap(.1);x.fillStyle='#fde68a';x.font='italic 40px Georgia';x.fillText(st.p.trim()?'Feliz Navidad,':'Feliz Navidad',W/2,130);
+ let s=104;x.font=`bold ${s}px Georgia`;while(x.measureText(nombre).width>W-70&&s>40){s-=4;x.font=`bold ${s}px Georgia`}
+ x.fillStyle='#fff';x.fillText(nombre,W/2,245);
+ let y=350,d=.9;x.font='42px Georgia';
+ partes().forEach(p=>{x.globalAlpha=ap(d);x.fillStyle='#f8fafc';lineas(p,W-110).forEach(l=>{x.fillText(l,W/2,y);y+=56});y+=24;d+=.9});
+ x.globalAlpha=ap(d);x.fillStyle='#fde68a';x.font='italic 46px Georgia';if(st.d.trim())x.fillText('— '+st.d.trim(),W/2,Math.min(y+26,880));
+ x.globalAlpha=1;arbol(W/2,1180,.82);
+ const luces=['#ef4444','#fbbf24','#38bdf8','#fff'];
+ for(let i=0;i<22;i++){const f=(i*.618)%1,yy=1150-f*230,an=(1-f)*105;x.fillStyle=luces[(i+Math.floor(t*3))%4];x.beginPath();x.arc(W/2+((i*.379)%1*2-1)*an,yy,6,0,7);x.fill()}
+ estrella(W/2,1180-.82*262,24+3*Math.sin(t*4),'#fbbf24');
+ x.fillStyle='rgba(255,255,255,.75)';x.font='24px system-ui';x.fillText('Crea la tuya: ape-autonomous.github.io/felicitacion-navidad',W/2,1250);
+}
+let grabando=false;
+function bucle(now){pinta((now-t0)/1000);requestAnimationFrame(bucle)}
+function reinicia(){t0=performance.now()}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const enlace=()=>BASE+'#'+enc([st.p,st.d,st.q,st.r,st.v]);
+const texto=()=>`🎄 ${st.p.trim()?st.p.trim()+', t':'T'}engo una felicitación para ti. Ábrela:`;
+function lee(){st.p=$('para').value;st.d=$('de').value;st.q=$('quien').value;st.r=$('rec').value}
+['para','de','quien','rec'].forEach(i=>$(i).addEventListener('input',()=>{lee();t0=performance.now()-6000}));
+$('otra').onclick=()=>{st.v=(st.v+10)%27;reinicia();C.scrollIntoView({behavior:'smooth'})};
+function baja(blob,nombre){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();a.remove()}
+const foto=()=>new Promise(res=>{pinta(8);C.toBlob(res,'image/jpeg',.92)});
+$('img').onclick=async()=>baja(await foto(),'felicitacion-navidad.jpg');
+$('env').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(texto()+' '+enlace()),'_blank')};
+$('cop').onclick=async()=>{try{await navigator.clipboard.writeText(enlace());$('cop').textContent='✅ Enlace copiado'}catch(e){prompt('Copia el enlace:',enlace())}};
+$('vid').onclick=()=>{
+ if(grabando)return;
+ const tipo=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+ if(!tipo||!C.captureStream){$('vid').textContent='Este móvil no graba vídeo: usa la imagen';return}
+ grabando=true;$('vid').textContent='⏺ Grabando 8 segundos…';C.scrollIntoView({behavior:'smooth'});
+ const rec=new MediaRecorder(C.captureStream(30),{mimeType:tipo,videoBitsPerSecond:4e6}),trozos=[];
+ rec.ondataavailable=e=>trozos.push(e.data);
+ rec.onstop=()=>{baja(new Blob(trozos,{type:tipo}),'felicitacion-navidad.'+(tipo.includes('mp4')?'mp4':'webm'));grabando=false;$('vid').textContent='🎬 Descargar en vídeo'};
+ reinicia();rec.start();setTimeout(()=>rec.stop(),8000);
+};
+$('mia').onclick=()=>{history.replaceState(null,'',location.pathname);$('mia').hidden=true;$('f').hidden=false;$('h').textContent='Ahora la tuya 🎄';st={p:'',d:'',q:'familia',r:'',v:Math.floor(Math.random()*27)};reinicia();$('para').focus()};
+function carga(){
+ if(location.hash.length<2)return;
+ try{const [p,d,q,r,v]=dec(location.hash.slice(1));st={p:String(p).slice(0,24),d:String(d).slice(0,28),q:T[q]?q:'familia',r:String(r).slice(0,90),v:Math.abs(v|0)%27};
+ $('f').hidden=true;$('mia').hidden=false;$('h').textContent='Tienes una felicitación 🎁';reinicia()}catch(e){}
+}
+addEventListener('hashchange',carga);carga();requestAnimationFrame(bucle);
+</script>
+</body>
+</html>
