@@ -83,8 +83,8 @@ function pinta(t){
  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,W,H);
  const temblor=t>1.5&&t<2.4?(2.4-t)*40:t>8.2&&t<9?(9-t)*40:t>9.8&&t<11.4?26:0;if(temblor)x.translate((az(t*90)-.5)*temblor,(az(t*91)-.5)*temblor);
  if(t<1.5){
-  hidra(t,320,300,1.05+t*.06,360,640,{alfa:suave((t-1.1)/.4)*.3,habla:-1,ojos:i=>suave((t-.15-i*.15)/.12),gorros:0});
-  texto('Shhh… está dormida',1080,46,'#86efac',(1.1-t)*3);
+  hidra(t,320,300,1.05+t*.06,360,640,{alfa:.2+.12*Math.sin(t*8),habla:-1,ojos:i=>suave((t-.15-i*.15)/.12),gorros:0});
+  texto('NO HAGAS RUIDO',190,70,'#fde047',1,30);texto('está soñando con tu 2027…',290,42,'#fff',1);texto(st.p.trim()||'🤫',1080,90,'#a3e635',1,30);
  }else if(t<3.4){
   humo(t,22);rayo(t,2);chispas(t,110,1.2);const k=rebote((t-1.5)/.45);
   hidra(t,320,295,.55+.6*k,360,640,{alfa:1,habla:0,ojos:()=>1,gorros:0});
@@ -124,7 +124,7 @@ function pinta(t){
   if(t>13.6)texto('👉 ¿A quién se la sueltas?',1205,48*(1+.06*Math.sin(t*9)),'#4ade80',1,30);
  }
  x.setTransform(1,0,0,1,0,0);for(const c of [1.5,8.2,10.5,12.4]){const q=t-c;if(q>=0&&q<.3){x.fillStyle=`rgba(190,255,150,${.85*(1-q/.3)})`;x.fillRect(0,0,W,H)}}
- texto('HYDRABOA · hecha con Claude (IA)',1258,21,'#86efac',.8,0);
+ texto('HYDRABOA · hecha con Claude (IA)',1236,20,'#86efac',.8,0);texto('Haz la tuya: ape-autonomous.github.io/felicitacion-navidad',1264,24,'#fff',.95,0);
 }
 function nota(f,c,dur,tipo,vol,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f,c);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c+dur);g.gain.setValueAtTime(0,c);g.gain.linearRampToValueAtTime(vol,c+.008);g.gain.exponentialRampToValueAtTime(.001,c+dur);o.connect(g);g.connect(master);o.start(c);o.stop(c+dur+.05);nodos.push(o)}
 function ruido(c,dur,vol,hz,tipo='highpass'){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=ruidoBuf;f.type=tipo;f.frequency.value=hz;g.gain.setValueAtTime(vol,c);g.gain.exponentialRampToValueAtTime(.001,c+dur);s.connect(f);f.connect(g);g.connect(master);s.start(c);s.stop(c+dur);nodos.push(s)}
