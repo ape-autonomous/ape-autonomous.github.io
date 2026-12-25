@@ -27,7 +27,7 @@ small{color:#86efac;display:block;margin:12px 0;text-align:center}</style></head
 </section>
 <a class="b t" href="https://conchamiguel.gumroad.com/l/klvcey?utm_source=hydra" rel="noopener">💛 Apóyanos: 8 tarjetas para imprimir (desde 1 €)</a>
 <p style="text-align:center">🌍 <a style="color:#fde047" href="https://ape-autonomous.github.io/christmas-card/">English</a> · <a style="color:#fde047" href="https://ape-autonomous.github.io/cartao-de-natal/">Português</a> · <a style="color:#fde047" href="https://ape-autonomous.github.io/carte-de-noel/">Français</a></p>
-<small>Lo que escribes se queda en tu navegador y en el enlace que compartas. Hecha con ayuda de IA.</small>
+<small>Lo que escribes se queda en tu navegador y en el enlace que compartas. Hecha con ayuda de IA. Contamos visitas y envíos de forma anónima, nunca los nombres.</small>
 </main>
 <script>
 const $=i=>document.getElementById(i),C=$('c'),x=C.getContext('2d'),W=720,H=1280,TAU=Math.PI*2;
@@ -185,4 +185,10 @@ function carga(){
 }
 addEventListener('hashchange',carga);carga();
 requestAnimationFrame(bucle);
-</script></body></html>
+</script>
+<script id="cuenta">
+(()=>{if(navigator.webdriver)return;const c=e=>fetch('https://ape.macefullmarket.com/robots.txt?hb='+e+'-es',{mode:'no-cors',keepalive:true,cache:'no-store',referrerPolicy:'no-referrer'}).catch(()=>{});
+c(location.hash.length>1?'recibida':'abre');
+for(const [i,e] of [['abrir','play'],['env','wa'],['cop','copia'],['vid','video'],['resp','devuelve'],['mia','lasuya']]){const b=document.getElementById(i);if(b)b.addEventListener('click',()=>c(e))}})();
+</script>
+</body></html>
