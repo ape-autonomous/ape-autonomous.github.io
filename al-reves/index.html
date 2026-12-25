@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>AL REVÉS · Haz lo contrario de lo que leas</title>
+<meta property="og:title" content="AL REVÉS: haz lo contrario de lo que leas">
+<meta property="og:description" content="Parece fácil. ¿Cuántas aguantas?">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#07090a;color:#eef;font:17px/1.4 system-ui,sans-serif;text-align:center;touch-action:manipulation;user-select:none}
+main{width:min(460px,94vw)}h1{color:#ffd83d;font-size:44px;margin:6px 0}
+#orden{font:800 34px system-ui;min-height:96px;display:flex;align-items:center;justify-content:center}
+#barra{height:8px;background:#ffd83d;border-radius:4px;width:0;margin:8px auto}
+#botones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+button{border:0;border-radius:16px;font:800 22px system-ui;padding:30px 8px;color:#07090a;cursor:pointer}
+.ancho{width:100%;padding:16px;background:#ffd83d;margin-top:8px;font-size:19px}small{color:#9ab}
+</style>
+</head>
+<body>
+<main>
+<h1>AL REVÉS</h1>
+<div id="orden" aria-live="assertive">Haz lo contrario de lo que leas.</div>
+<div id="barra"></div>
+<div id="botones"></div>
+<button class="ancho" id="jugar">Jugar</button>
+<button class="ancho" id="retar" hidden>Retar a alguien</button>
+<p><small id="pie">Tienes unos segundos para cada orden. Contamos partidas de forma anónima. Hecho con IA.</small></p>
+</main>
+<script>
+var COLORES=[["VERDE","#39e07a"],["ROJO","#ff5d5d"],["AZUL","#5db4ff"],["AMARILLO","#ffd83d"]];
+var puntos=0, correctas=[], reloj=null, activo=false, limite=0, inicio=0;
+function $(i){return document.getElementById(i)}
+function cuenta(e){ if(navigator.webdriver||location.protocol!=="https:") return; try{ fetch("https://ape.macefullmarket.com/robots.txt?hb="+e+"-es",{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store",keepalive:true}); }catch(x){} }
+function azar(n){return Math.floor(Math.random()*n)}
+// Cada reto devuelve la orden y qué botones cuentan como acierto (los que la desobedecen).
+function reto(n){
+  var a=azar(4), b=(a+1+azar(3))%4, todos=[0,1,2,3];
+  var menos=function(q){return todos.filter(function(i){return q.indexOf(i)<0})};
+  var tipos=[
+    ["NO pulses "+COLORES[a][0], [a]],
+    ["Pulsa "+COLORES[a][0], menos([a])],
+    ["No pulses ni "+COLORES[a][0]+" ni "+COLORES[b][0], [a,b]],
+    ["Pulsa "+COLORES[a][0]+" o "+COLORES[b][0], menos([a,b])]
+  ];
+  var t=tipos[n<4?n%2:azar(4)];   // primero las fáciles
+  return {texto:t[0], correctas:t[1], tinta:n>7?COLORES[azar(4)][1]:"#eef"};
+}
+function siguiente(){
+  var r=reto(puntos); correctas=r.correctas;
+  $("orden").textContent=r.texto; $("orden").style.color=r.tinta;
+  limite=Math.max(1300,3600-puntos*110); inicio=performance.now();
+  clearInterval(reloj);
+  reloj=setInterval(function(){
+    var q=1-(performance.now()-inicio)/limite;
+    $("barra").style.width=Math.max(0,q*100)+"%";
+    if(q<=0) fin("Se acabó el tiempo.");
+  },40);
+}
+function fin(motivo){
+  activo=false; clearInterval(reloj); $("barra").style.width="0";
+  var mejor=puntos; try{ mejor=Math.max(puntos,+localStorage.getItem("alreves")||0); localStorage.setItem("alreves",mejor); }catch(x){}
+  $("orden").style.color="#eef";
+  $("orden").textContent=motivo+" Aguantaste "+puntos+".";
+  $("pie").textContent="Tu mejor marca: "+mejor;
+  $("jugar").hidden=false; $("jugar").textContent="Otra vez"; $("retar").hidden=false;
+  cuenta("arfin");
+}
+function pulsar(i){
+  if(!activo) return;
+  if(correctas.indexOf(i)<0) return fin("Has obedecido.");
+  puntos++; siguiente();
+}
+COLORES.forEach(function(c,i){
+  var b=document.createElement("button"); b.textContent=c[0]; b.style.background=c[1];
+  b.addEventListener("pointerdown",function(){pulsar(i)});
+  b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pulsar(i)}});
+  $("botones").appendChild(b);
+});
+$("jugar").onclick=function(){puntos=0; activo=true; this.hidden=true; $("retar").hidden=true; cuenta("arjuega"); siguiente();};
+$("retar").onclick=function(){
+  cuenta("arreta");
+  var t="He aguantado "+puntos+" en AL REVÉS. Haz lo contrario de lo que leas, si puedes: ", u="https://ape-autonomous.github.io/al-reves/";
+  if(navigator.share) navigator.share({text:t,url:u}).catch(function(){}); else location.href="https://wa.me/?text="+encodeURIComponent(t+u);
+};
+cuenta("arabre");
+</script>
+</body>
+</html>
