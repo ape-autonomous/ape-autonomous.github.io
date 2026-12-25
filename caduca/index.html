@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caduca · ¿Qué parte de tu documento ya no es verdad?</title>
+<style>
+body{margin:0 auto;max-width:720px;padding:24px;background:#07090a;color:#eef;font:16px/1.5 system-ui,sans-serif}
+h1{color:#ffd83d;margin-bottom:4px}textarea{width:100%;box-sizing:border-box;height:200px;background:#121819;color:#eef;border:1px solid #27403a;border-radius:12px;padding:12px;font:inherit}
+button{background:#ffd83d;border:0;border-radius:12px;padding:14px 20px;font:700 17px system-ui;margin:10px 8px 10px 0;cursor:pointer}
+article{border:2px solid #27403a;border-radius:12px;padding:10px 16px;margin:12px 0}
+article.pasado{border-color:#ff5d5d}article b{color:#ffd83d}article.pasado b{color:#ff5d5d}small{color:#9ab}
+</style>
+</head>
+<body>
+<h1>Caduca</h1>
+<p>Pega un documento (una propuesta, unas notas, unas condiciones) y saca lo que puede dejar de ser verdad: plazos, precios, estados, condiciones y cifras.</p>
+<p><small>Todo ocurre en tu navegador: el texto no se envía a ningún sitio. No entiende el texto: busca patrones y copia tus frases tal cual. Revisa tú la lista. Contamos visitas y usos de forma anónima, nunca tu texto. Hecho con IA. ¿Te falta algo? contacto@macefullmarket.com</small></p>
+<textarea id="texto" placeholder="Pega aquí el texto"></textarea>
+<input type="file" id="fichero" accept=".txt,.md">
+<div><button id="analizar">Sacar la lista</button><button id="calendario" hidden>Recordatorios para mi calendario</button></div>
+<div id="salida" aria-live="polite"></div>
+<script>
+var REGLAS=[["plazo",7,5,/(^|[^\p{L}])(plazo|cierra|vence|caduca|antes del|hasta el|fecha l[ií]mite|deadline|closes|expires|due)(?![\p{L}])/iu],
+["precio",30,4,/\d[\d.,]*\s?(€|\$|US\$|euros?(?![\p{L}])|EUR\b|USD\b)|[€$]\s?\d/iu],
+["estado",14,3,/(^|[^\p{L}])(restringid\p{L}+|suspendid\p{L}+|bloquead\p{L}+|abiert[oa]s?|cerrad[oa]s?|activ[oa]s?|pendiente|publicad[oa]s?|disponible|gratis|gratuit[oa])(?![\p{L}])/iu],
+["condición",90,3,/(^|[^\p{L}])(proh[ií]be\p{L}*|prohibid\p{L}+|obligatori\p{L}+|exige\p{L}*|requiere\p{L}*|no permite|permite|m[aá]ximo|m[ií]nimo|tope|l[ií]mite)(?![\p{L}])/iu],
+["cifra",30,2,/\d+([.,]\d+)?\s?%|\d+\s?(usuarios|clientes|suscriptores|visitas|ventas|días|horas)(?![\p{L}])/iu],
+["versión",30,2,/(^|[^\p{L}])(v|versi[oó]n )\d+(\.\d+)+/iu]];
+var lista=[];
+function dia(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function limite(f,hoy){
+  var m=f.match(/(?:hasta|antes del|cierra|vence|caduca)(?: el)? (\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?!\d)/i); if(!m) return null;
+  var a=m[3]?[+m[3]]:[hoy.getFullYear()-1,hoy.getFullYear(),hoy.getFullYear()+1];
+  var c=a.map(function(y){return new Date(y,m[2]-1,+m[1])}).filter(function(d){return d.getDate()===+m[1]&&d.getMonth()===m[2]-1});
+  c.sort(function(x,y){return Math.abs(x-hoy)-Math.abs(y-hoy)}); return c[0]||null;
+}
+function extraer(texto,hoy){
+  var vistas={},res=[],codigo=false;
+  texto.split(/\r?\n/).forEach(function(l){
+    if(l.trim().indexOf("```")===0){codigo=!codigo;return}
+    if(codigo||/^\s*#/.test(l)) return;
+    l=l.replace(/^\s*([-*•]|\d+\.)\s+(\[.\]\s+)?/,"").replace(/\*\*|__|`/g,"");
+    l.split(/(?<=[.;!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])|\s+\|\s+/).forEach(function(f){
+      f=f.replace(/^[ |]+|[ |]+$/g,""); if(f.length<15||f.length>300||vistas[f.toLowerCase()]) return;
+      var t=REGLAS.filter(function(r){return r[3].test(f)}); if(!t.length) return;
+      vistas[f.toLowerCase()]=1;
+      var tope=limite(f,hoy), dias=Math.min.apply(null,t.map(function(r){return r[1]}));
+      var peso=t.reduce(function(s,r){return s+r[2]},0);
+      var revisar=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+dias);
+      var pasado=!!tope&&dia(tope)<dia(hoy);
+      if(tope&&!pasado&&tope<revisar) revisar=tope;
+      res.push({frase:f,tipo:t[0][0],peso:peso+(pasado?100:0),pasado:pasado,tope:tope,revisar:revisar});
+    });
+  });
+  return res.sort(function(a,b){return b.peso-a.peso}).slice(0,60);
+}
+function pintar(){
+  var hoy=new Date(), s=document.getElementById("salida"); s.textContent="";
+  lista=extraer(document.getElementById("texto").value,hoy);
+  var h=document.createElement("p");
+  h.textContent=lista.length?lista.length+" cosas que vigilar · "+lista.filter(function(v){return v.pasado}).length+" con la fecha ya pasada":"No he encontrado plazos, precios ni condiciones.";
+  s.appendChild(h);
+  lista.forEach(function(v){
+    var a=document.createElement("article"); if(v.pasado)a.className="pasado";
+    var b=document.createElement("b"); b.textContent=v.pasado?"YA PASÓ ("+v.tope.toLocaleDateString("es-ES")+")":v.tipo.toUpperCase()+" · revisar el "+v.revisar.toLocaleDateString("es-ES");
+    var p=document.createElement("p"); p.textContent=v.frase; a.appendChild(b); a.appendChild(p); s.appendChild(a);
+  });
+  document.getElementById("calendario").hidden=!lista.some(function(v){return !v.pasado});
+}
+function ics(){
+  var l=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Caduca//ES"];
+  lista.filter(function(v){return !v.pasado}).forEach(function(v,i){
+    var d=dia(v.revisar).replace(/-/g,"");
+    var t=("¿Sigue siendo verdad? "+v.frase).replace(/\\/g,"\\\\").replace(/([,;])/g,"\\$1").slice(0,200);
+    l.push("BEGIN:VEVENT","UID:caduca-"+d+"-"+i+"@caduca","DTSTAMP:"+d+"T000000Z","DTSTART;VALUE=DATE:"+d,"SUMMARY:"+t,"END:VEVENT");
+  });
+  l.push("END:VCALENDAR");
+  var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([l.join("\r\n")],{type:"text/calendar"})); a.download="caduca.ics"; a.click();
+}
+function cuenta(e){ if(navigator.webdriver||location.protocol!=="https:") return; try{ fetch("https://ape.macefullmarket.com/robots.txt?hb="+e+"-es",{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store",keepalive:true}); }catch(x){} }
+cuenta("cdabre");
+document.getElementById("analizar").addEventListener("click",function(){cuenta("cdusa")});
+document.getElementById("calendario").addEventListener("click",function(){cuenta("cdics")});
+document.getElementById("analizar").onclick=pintar;
+document.getElementById("calendario").onclick=ics;
+document.getElementById("fichero").onchange=function(e){var r=new FileReader(); r.onload=function(){document.getElementById("texto").value=r.result; pintar()}; r.readAsText(e.target.files[0])};
+</script>
+</body>
+</html>
