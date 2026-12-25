@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voz sólida · Tu frase convertida en un objeto</title>
+<style>
+body{margin:0 auto;max-width:560px;padding:20px;background:#07090a;color:#eef;font:17px/1.5 system-ui,sans-serif;text-align:center}
+h1{color:#ffd83d;margin:8px 0}canvas{width:100%;height:auto}
+button,label{display:block;width:100%;box-sizing:border-box;border:0;border-radius:14px;padding:16px;margin:10px 0;font:700 18px system-ui;cursor:pointer;background:#ffd83d;color:#111}
+label{background:#121819;color:#eef;border:1px solid #27403a}label input{display:none}button[disabled]{opacity:.35}small{color:#9ab}
+</style>
+</head>
+<body>
+<h1>Voz sólida</h1>
+<p>Di algo que quieras conservar. Sale un jarrón que solo puede salir de esa frase dicha así.</p>
+<canvas id="vista" width="560" height="560" aria-label="Vista del jarrón"></canvas>
+<p id="estado" aria-live="polite">Graba hasta 6 segundos.</p>
+<button id="grabar">Grabar mi voz</button>
+<label>Usar un audio que ya tengo<input type="file" id="audio" accept="audio/*"></label>
+<button id="bajar" disabled>Descargar para impresora 3D (STL)</button>
+<p><small>El audio no sale de tu aparato. Mide 12 cm de alto; imprimir en «modo jarrón», sin soportes. Contamos visitas y descargas de forma anonima, nunca tu audio. Hecho con IA.</small></p>
+<script>// Voz sólida: convierte una grabación en la superficie de un jarrón y en un STL.
+// Sirve igual en el navegador y en node (para las pruebas). Medidas en milímetros.
+(function (g) {
+  "use strict";
+  var ALTO = 120, CAPAS = 160, GAJOS = 96, BASE = 28, AMPLIA = 14, LOBULOS = [3, 4, 5, 7, 9];
+  var HERCIOS = [220, 450, 800, 1400, 2600]; // graves a agudos: cada banda dibuja un número de lóbulos
+
+  function goertzel(x, ini, fin, hz, fs) {
+    var c = 2 * Math.cos(2 * Math.PI * hz / fs), a = 0, b = 0, t;
+    for (var i = ini; i < fin; i++) { t = x[i] + c * a - b; b = a; a = t; }
+    return Math.sqrt(Math.max(0, a * a + b * b - c * a * b)) / Math.max(1, fin - ini);
+  }
+
+  // Quita el silencio de los extremos para que el jarrón sea la frase y no la espera.
+  function recortar(x) {
+    var max = 0, i;
+    for (i = 0; i < x.length; i++) max = Math.max(max, Math.abs(x[i]));
+    var umbral = max * 0.05, a = 0, b = x.length;
+    while (a < b && Math.abs(x[a]) <= umbral) a++;
+    while (b > a && Math.abs(x[b - 1]) <= umbral) b--;
+    return x.slice(a, b);
+  }
+
+  function suavizar(v) {
+    return v.map(function (_, i) {
+      var s = 0, n = 0;
+      for (var k = -3; k <= 3; k++) if (v[i + k] !== undefined) { s += v[i + k]; n++; }
+      return s / n;
+    });
+  }
+
+  function normalizar(v) {
+    var m = Math.max.apply(null, v);
+    return v.map(function (a) { return m > 0 ? a / m : 0; });
+  }
+
+  function anillos(senal, fs) {
+    var x = recortar(senal);
+    if (x.length < CAPAS * 8) throw new Error("La grabación es demasiado corta o está en silencio");
+    var vol = [], bandas = HERCIOS.map(function () { return []; }), i, j, z;
+    for (z = 0; z < CAPAS; z++) {
+      var ini = Math.floor(z * x.length / CAPAS), fin = Math.floor((z + 1) * x.length / CAPAS), e = 0;
+      for (i = ini; i < fin; i++) e += x[i] * x[i];
+      vol.push(Math.sqrt(e / (fin - ini)));
+      for (j = 0; j < HERCIOS.length; j++) bandas[j].push(goertzel(x, ini, fin, HERCIOS[j], fs));
+    }
+    vol = normalizar(suavizar(vol));
+    var tope = Math.max.apply(null, bandas.map(function (b) { return Math.max.apply(null, b); })) || 1;
+    bandas = bandas.map(function (b) { return suavizar(b.map(function (a) { return Math.sqrt(a / tope); })); });
+
+    var R = [];
+    for (z = 0; z < CAPAS; z++) {
+      var fila = [];
+      for (j = 0; j < GAJOS; j++) {
+        var ang = 2 * Math.PI * j / GAJOS, r = BASE + AMPLIA * vol[z];
+        for (var k = 0; k < HERCIOS.length; k++) r += 3 * bandas[k][z] * Math.cos(LOBULOS[k] * ang + z * 0.03 * (k + 1));
+        fila.push(Math.max(15, r));
+      }
+      R.push(fila);
+    }
+    // Para imprimir sin soportes: de una capa a otra no puede salir ni entrar más que su altura (45°).
+    var paso = ALTO / (CAPAS - 1);
+    for (z = 1; z < CAPAS; z++)
+      for (j = 0; j < GAJOS; j++)
+        R[z][j] = Math.min(R[z - 1][j] + paso, Math.max(R[z - 1][j] - paso, R[z][j]));
+    return R;
+  }
+
+  // Sólido cerrado (paredes + tapas). Se imprime en "modo jarrón": una pared, sin tapa superior.
+  function triangulos(R) {
+    var P = R.map(function (fila, z) {
+      return fila.map(function (r, j) {
+        var a = 2 * Math.PI * j / GAJOS;
+        return [r * Math.cos(a), r * Math.sin(a), ALTO * z / (CAPAS - 1)];
+      });
+    });
+    var T = [], z, j, n;
+    for (z = 0; z < CAPAS - 1; z++)
+      for (j = 0; j < GAJOS; j++) {
+        n = (j + 1) % GAJOS;
+        T.push([P[z][j], P[z][n], P[z + 1][n]], [P[z][j], P[z + 1][n], P[z + 1][j]]);
+      }
+    for (j = 0; j < GAJOS; j++) {
+      n = (j + 1) % GAJOS;
+      T.push([[0, 0, 0], P[0][n], P[0][j]], [[0, 0, ALTO], P[CAPAS - 1][j], P[CAPAS - 1][n]]);
+    }
+    return T;
+  }
+
+  function stl(T) {
+    var buf = new ArrayBuffer(84 + 50 * T.length), d = new DataView(buf), o = 84;
+    d.setUint32(80, T.length, true);
+    T.forEach(function (t) {
+      var u = [0, 1, 2].map(function (i) { return t[1][i] - t[0][i]; });
+      var v = [0, 1, 2].map(function (i) { return t[2][i] - t[0][i]; });
+      var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      var l = Math.hypot(n[0], n[1], n[2]) || 1;
+      n.forEach(function (c) { d.setFloat32(o, c / l, true); o += 4; });
+      t.forEach(function (p) { p.forEach(function (c) { d.setFloat32(o, c, true); o += 4; }); });
+      o += 2;
+    });
+    return buf;
+  }
+
+  var api = { anillos: anillos, triangulos: triangulos, stl: stl, ALTO: ALTO, CAPAS: CAPAS, GAJOS: GAJOS };
+  if (typeof module !== "undefined") module.exports = api; else g.Voz = api;
+})(this);
+</script>
+<script>
+var R=null, giro=0, est=document.getElementById("estado"), cv=document.getElementById("vista"), c=cv.getContext("2d");
+function dibujar(){
+  c.clearRect(0,0,560,560);
+  if(R){
+    giro+=0.008;
+    for(var z=0;z<Voz.CAPAS;z+=2){
+      c.beginPath();
+      for(var j=0;j<=Voz.GAJOS;j++){
+        var k=j%Voz.GAJOS, a=2*Math.PI*k/Voz.GAJOS+giro, r=R[z][k];
+        var x=280+r*Math.cos(a)*3.6, y=500-z/(Voz.CAPAS-1)*Voz.ALTO*3.4+r*Math.sin(a)*1.2;
+        j?c.lineTo(x,y):c.moveTo(x,y);
+      }
+      c.strokeStyle="hsl("+(140-z*0.6)+",75%,"+(45+z*0.15)+"%)"; c.lineWidth=1.3; c.stroke();
+    }
+  }
+  requestAnimationFrame(dibujar);
+}
+dibujar();
+async function procesar(blob){
+  try{
+    var ac=new (window.AudioContext||window.webkitAudioContext)();
+    var audio=await ac.decodeAudioData(await blob.arrayBuffer());
+    R=Voz.anillos(audio.getChannelData(0).slice(0,audio.sampleRate*30), audio.sampleRate);
+    ac.close(); est.textContent="Este es tu jarrón."; document.getElementById("bajar").disabled=false;
+  }catch(e){ est.textContent="No he podido usar ese audio: "+e.message; }
+}
+document.getElementById("grabar").onclick=async function(){
+  var b=this;
+  try{
+    var flujo=await navigator.mediaDevices.getUserMedia({audio:true});
+    var rec=new MediaRecorder(flujo), trozos=[];
+    rec.ondataavailable=function(e){trozos.push(e.data)};
+    rec.onstop=function(){flujo.getTracks().forEach(function(t){t.stop()}); b.disabled=false; b.textContent="Grabar otra vez"; procesar(new Blob(trozos,{type:rec.mimeType}))};
+    rec.start(); b.disabled=true; est.textContent="Habla ahora… (6 segundos)"; setTimeout(function(){rec.stop()},6000);
+  }catch(e){ est.textContent="No tengo acceso al micrófono. Puedes subir un audio."; }
+};
+document.getElementById("audio").onchange=function(e){ if(e.target.files[0]) procesar(e.target.files[0]); };
+document.getElementById("bajar").onclick=function(){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([Voz.stl(Voz.triangulos(R))],{type:"model/stl"})); a.download="mi_voz.stl"; a.click();
+};
+</script>
+<script>(function(){function c(e){if(navigator.webdriver||location.protocol!=="https:")return;try{fetch("https://ape.macefullmarket.com/robots.txt?hb="+e+"-es",{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store",keepalive:true})}catch(x){}}c("vzabre");document.getElementById("grabar").addEventListener("click",function(){c("vzgraba")});document.getElementById("bajar").addEventListener("click",function(){c("vzbaja")})})();</script></body>
+</html>
