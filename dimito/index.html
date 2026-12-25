@@ -1,0 +1,57 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIMITO · Tu carta de dimisión de lo que nadie ve</title>
+<meta property="og:title" content="En 2027, DIMITO">
+<meta property="og:description" content="Presenta tu dimisión de las tareas invisibles de casa. Gratis.">
+<style>
+body{margin:0 auto;max-width:560px;padding:20px;background:#fbf6ef;color:#231a17;font:17px/1.5 system-ui,sans-serif}
+h1{font-size:40px;margin:0;color:#b3264a}input,button,a.boton{font:inherit;box-sizing:border-box;width:100%;padding:12px;border-radius:12px;border:1px solid #d8c6b6;margin:6px 0}
+button,a.boton{display:block;text-align:center;text-decoration:none;background:#b3264a;color:#fff;border:0;font-weight:700;cursor:pointer}
+fieldset{border:0;padding:0;margin:10px 0}label.f{display:block;background:#fff;border:1px solid #e6d8ca;border-radius:12px;padding:10px;margin:6px 0}
+#carta{background:#fff;border:1px solid #e6d8ca;border-radius:12px;padding:20px;white-space:pre-line}small{color:#7a6a60}
+</style>
+</head>
+<body>
+<h1>DIMITO</h1>
+<p><b>Las tareas de casa se ven. Acordarse de ellas, no.</b> Marca de cuáles dimites en 2027 y sale tu carta.</p>
+<input id="yo" placeholder="Tu nombre" maxlength="30">
+<input id="quien" placeholder="¿A quién se la das? (nombre)" maxlength="30">
+<fieldset id="lista"></fieldset>
+<button id="crear">Escribir mi dimisión</button>
+<div id="res" hidden>
+<div id="carta"></div>
+<button id="enviar">Enviar la carta</button>
+<h2>Que no te la devuelvan</h2>
+<p>El <b>dossier de traspaso</b> trae las 8 funciones con todo lo que incluyen, la ficha que se rellena una sola vez, tres reglas para que no te pregunten y la revisión a los 30 días. PDF para imprimir.</p>
+<a class="boton" id="comprar" href="https://conchamiguel.gumroad.com/l/ynbleu">Quiero el dossier · 2,90 €</a>
+</div>
+<p><small>Lo que escribes no se guarda ni se envía a ningún sitio. Contamos visitas de forma anónima. Hecho con IA.</small></p>
+<script>
+var D={"Comidas": {"cada": "cada día", "n": 8, "ej": ["Saber qué queda en la nevera y qué caduca antes", "Pensar el menú de la semana"]}, "Cumpleaños y regalos": {"cada": "todo el año", "n": 8, "ej": ["Tener las fechas de la familia y los amigos", "Avisarse con dos semanas"]}, "Colegio": {"cada": "cada día en curso", "n": 8, "ej": ["Leer la agenda, la app y el grupo de clase", "Firmar autorizaciones a tiempo"]}, "Médicos": {"cada": "todo el año", "n": 8, "ej": ["Saber cuándo toca cada revisión y vacuna", "Pedir cita y cambiarla si no cuadra"]}, "Ropa": {"cada": "cada semana", "n": 8, "ej": ["Saber qué le queda pequeño a quién", "Separar colores y prendas delicadas"]}, "Navidad y celebraciones": {"cada": "de octubre a enero", "n": 8, "ej": ["Decidir en qué casa se come cada día", "Hacer la lista de regalos y el presupuesto"]}, "Papeles y recibos": {"cada": "cada mes", "n": 8, "ej": ["Vigilar cobros y subidas de precio", "Renovar DNI, seguros y abonos a tiempo"]}, "Vacaciones": {"cada": "varias veces al año", "n": 8, "ej": ["Cuadrar los días de todos", "Comparar y reservar"]}}, $=function(i){return document.getElementById(i)};
+function cuenta(e){ if(navigator.webdriver||location.protocol!=="https:")return; try{fetch("https://ape.macefullmarket.com/robots.txt?hb="+e+"-es",{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store",keepalive:true})}catch(x){} }
+Object.keys(D).forEach(function(n){
+  var l=document.createElement("label"); l.className="f";
+  var c=document.createElement("input"); c.type="checkbox"; c.value=n; c.style.width="auto"; c.style.margin="0 8px 0 0";
+  l.appendChild(c); l.appendChild(document.createTextNode(n)); $("lista").appendChild(l);
+});
+var texto="";
+$("crear").onclick=function(){
+  var s=[].slice.call(document.querySelectorAll("#lista input:checked")).map(function(c){return c.value});
+  if(!s.length){alert("Marca al menos una tarea.");return}
+  var total=s.reduce(function(a,n){return a+D[n].n},0);
+  texto="A la atención de "+($("quien").value.trim()||"quien corresponda")+":\n\nPor la presente presento mi dimisión como responsable única de: "+s.join(", ")+".\n\nSon "+total+" cosas que hasta hoy había que recordar, decidir y hacer sin que constaran en ningún sitio. Entre ellas:\n"+s.map(function(n){return "• "+D[n].ej.join(". ")+" ("+D[n].cada+")."}).join("\n")+"\n\nOfrezco un traspaso ordenado. A partir del 1 de enero de 2027, «dime qué hago» no se admitirá como respuesta.\n\nCon cariño y sin marcha atrás,\n"+($("yo").value.trim()||"Yo");
+  $("carta").textContent=texto; $("res").hidden=false; $("res").scrollIntoView({behavior:"smooth"}); cuenta("dmcarta");
+};
+$("enviar").onclick=function(){
+  cuenta("dmcomparte"); var u="https://ape-autonomous.github.io/dimito/";
+  if(navigator.share) navigator.share({text:texto+"\n\n"+u}).catch(function(){}); else location.href="https://wa.me/?text="+encodeURIComponent(texto+"\n\n"+u);
+};
+$("comprar").onclick=function(){cuenta("dmcompra")};
+cuenta("dmabre");
+</script>
+</body>
+</html>
+
