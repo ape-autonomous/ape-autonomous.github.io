@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La mímica de tu familia</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#3b0f2e;color:#fff;line-height:1.45}
+main{max-width:520px;margin:auto;padding:18px;text-align:center}h1{font-size:1.7rem;line-height:1.15}
+textarea{width:100%;border-radius:10px;border:0;padding:12px;font-size:1rem}label{display:block;text-align:left;margin:14px 0 4px;font-weight:700}
+button,a.b{display:block;width:100%;border:0;border-radius:12px;padding:16px;margin:10px 0;font-size:1.1rem;font-weight:700;background:#ffcf4d;color:#2a0a20;text-decoration:none;cursor:pointer}
+button.s{background:#ffffff22;color:#fff}.c{background:#fff;color:#222;border-radius:16px;padding:34px 18px;font-size:1.5rem;font-weight:700;margin:14px 0}
+.t{font-size:3rem;font-weight:800}small{color:#e6c9dc}a{color:#ffcf4d}#aviso{color:#ffcf4d}</style></head><body><main id="m"></main>
+<script>
+"use strict";
+const DEMO=false, COMPRA="";
+// {p} = un familiar distinto de quien actúa
+const SOBRE=["{p} buscando las gafas que lleva puestas","{p} intentando mandar un audio con el móvil","{p} al despertarse un lunes",
+"{p} aparcando en un hueco diminuto","{p} cuando le toca fregar","{p} haciendo como que le encanta un regalo horrible","{p} bailando en una boda",
+"{p} haciéndose un selfi que no sale nunca","{p} peleándose con el mando de la tele","{p} comiendo algo que quema muchísimo","{p} viendo un partido muy igualado",
+"{p} intentando montar un mueble","{p} quedándose frito en el sofá y diciendo que no","{p} cuando no encuentra las llaves","{p} discutiendo con el GPS",
+"{p} probándose ropa en una tienda","{p} dando un discurso en la cena","{p} el primer día de gimnasio","{p} cuando suena la alarma","{p} contando una historia que ya ha contado mil veces",
+"{p} intentando abrir un bote imposible","{p} saliendo de casa con muchísima prisa","{p} cuando le hacen una foto sin avisar","{p} sacando la basura en pijama"];
+const CENA=["Comer las uvas a toda velocidad","Atragantarse con un polvorón","Pelar langostinos","Brindar y derramar la copa","Sobrevivir a un matasuegras",
+"Poner la mesa para veinte","Sacar el asado del horno sin guantes","Cortar turrón durísimo","Abrir una botella de cava","Buscar sitio en una mesa llena",
+"Repetir postre a escondidas","Cantar un villancico sin saberse la letra","Las campanadas: confundirse con los cuartos","Ponerse ropa interior roja",
+"Hacer la maleta para el año nuevo","Apuntarse al gimnasio en enero","Un Rey Mago subido a un camello","Envolver un balón","Desenredar las luces del árbol","Bailar la conga"];
+const ANEC="Vuestra anécdota: ";
+let S={n:[],a:"",pts:{},turno:0,usadas:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("mf")||"{}"))}catch(e){}
+const m=document.getElementById("m");
+const save=()=>{try{localStorage.setItem("mf",JSON.stringify(S))}catch(e){}};
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const azar=a=>a[Math.floor(Math.random()*a.length)];
+let reloj=null,hechos=0;
+function pinta(h){clearInterval(reloj);m.innerHTML=h;window.scrollTo(0,0)}
+function inicio(){
+ pinta(`<h1>La mímica de tu familia</h1><p>Escribe quién cena esta noche. El móvil reparte pruebas de mímica sobre vosotros.</p>
+ <label for="n">Nombres (uno por línea, mínimo 3)</label><textarea id="n" rows="6" placeholder="Carmen&#10;Luis&#10;La yaya">${esc(S.n.join("\n"))}</textarea>
+ <label for="a">Vuestras anécdotas y manías (una por línea, opcional)</label><textarea id="a" rows="5" placeholder="Luis cayéndose a la piscina vestido&#10;La yaya escondiendo el turrón">${esc(S.a)}</textarea>
+ <p id="aviso"></p><button id="go">Empezar a jugar</button>
+ ${DEMO?`<small>Prueba gratis: 4 turnos, sin anécdotas propias.</small>`:`<button class="s" id="cero">Poner el marcador a cero</button>`}
+ <p><small>Los nombres se quedan en tu móvil: no se envían a ningún sitio. Hecho con ayuda de inteligencia artificial.</small></p>`);
+ document.getElementById("go").onclick=()=>{
+  const n=[...new Set(document.getElementById("n").value.split("\n").map(x=>x.trim()).filter(Boolean))];
+  if(n.length<3){document.getElementById("aviso").textContent="Escribe al menos 3 nombres.";return}
+  S.n=n;S.a=document.getElementById("a").value;S.turno=S.turno%n.length;n.forEach(x=>{if(!(x in S.pts))S.pts[x]=0});save();paso()};
+ const c=document.getElementById("cero");if(c)c.onclick=()=>{S.pts={};S.turno=0;S.usadas=[];save();inicio()};
+}
+function mazo(actor){
+ const otros=S.n.filter(x=>x!==actor);
+ const propias=DEMO?[]:S.a.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>ANEC+x);
+ const libres=l=>l.filter(x=>!S.usadas.includes(x));
+ let p=libres(propias),s=libres(SOBRE),c=libres(CENA);
+ if(!s.length&&!c.length){S.usadas=[];s=SOBRE;c=CENA}
+ const r=Math.random();
+ let base = p.length&&r<.35 ? azar(p) : (s.length&&(r<.75||!c.length) ? azar(s) : azar(c));
+ S.usadas.push(base);
+ return base.replace("{p}",azar(otros));
+}
+function paso(){
+ if(DEMO&&hechos>=4)return fin();
+ const actor=S.n[S.turno%S.n.length];
+ pinta(`<p>Pasa el móvil a</p><div class="t">${esc(actor)}</div><p><small>Que nadie más mire la pantalla.</small></p>
+ <button id="v">Ver mi prueba</button><button class="s" id="ma">Marcador</button><button class="s" id="ed">Cambiar nombres</button>`);
+ document.getElementById("v").onclick=()=>prueba(actor,mazo(actor));
+ document.getElementById("ma").onclick=marcador;document.getElementById("ed").onclick=inicio;
+}
+function prueba(actor,carta){
+ save();
+ pinta(`<div class="c">${esc(carta)}</div><p><small>Sin hablar. Cuando lo tengas claro, pulsa.</small></p><button id="ya">¡Empieza el tiempo!</button>`);
+ document.getElementById("ya").onclick=()=>{
+  let t=60;
+  pinta(`<p><b>${esc(actor)}</b> actúa</p><div class="t" id="t">60</div><p>Quien acierte, ¿quién ha sido?</p>`+
+   S.n.filter(x=>x!==actor).map(x=>`<button data-q="${esc(x)}">${esc(x)}</button>`).join("")+`<button class="s" data-q="">Nadie ha acertado</button>`);
+  reloj=setInterval(()=>{t--;const e=document.getElementById("t");if(e)e.textContent=t>0?t:"¡Tiempo!";if(t<=0)clearInterval(reloj)},1000);
+  m.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+   const q=b.dataset.q;if(q){S.pts[q]=(S.pts[q]||0)+1;S.pts[actor]=(S.pts[actor]||0)+1}
+   S.turno++;hechos++;save();paso()});
+ };
+}
+function tabla(){return S.n.map(x=>[x,S.pts[x]||0]).sort((a,b)=>b[1]-a[1]).map((f,i)=>`<p>${i===0&&f[1]?"👑 ":""}<b>${esc(f[0])}</b>: ${f[1]}</p>`).join("")}
+function marcador(){pinta(`<h1>Marcador</h1>${tabla()}<button id="v">Seguir</button>`);document.getElementById("v").onclick=paso}
+function fin(){
+ pinta(`<h1>Fin de la prueba</h1>${tabla()}<p>La versión completa no tiene límite de turnos y mezcla <b>vuestras anécdotas</b> entre las pruebas.</p>
+ ${COMPRA?`<a class="b" href="${COMPRA}">Quiero el juego completo · 2,90 €</a>`:`<p>La versión completa estará disponible muy pronto.</p>`}
+ <button class="s" id="v">Volver al inicio</button>`);
+ document.getElementById("v").onclick=inicio;
+}
+inicio();
+</script></body></html>
