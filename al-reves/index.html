@@ -24,6 +24,7 @@ button{border:0;border-radius:16px;font:800 22px system-ui;padding:30px 8px;colo
 <div id="botones"></div>
 <button class="ancho" id="jugar">Jugar</button>
 <button class="ancho" id="retar" hidden>Retar a alguien</button>
+<a id="fiesta" href="https://ape-autonomous.github.io/al-reves-fiesta/" style="display:none;box-sizing:border-box;width:100%;padding:16px;margin-top:8px;border-radius:16px;font-weight:800;font-size:19px;color:#07090a;background:#39e07a;text-decoration:none">Juégalo en grupo en Nochevieja</a>
 <p><small id="pie">Tienes unos segundos para cada orden. Contamos partidas de forma anónima. Hecho con IA.</small></p>
 <p><a href="../al-reves-fiesta/" style="color:#ffd83d">¿Nochevieja en grupo? Prueba AL REVÉS Fiesta, por turnos y con prendas.</a></p>
 </main>
@@ -64,8 +65,10 @@ function fin(motivo){
   $("orden").textContent=motivo+" Aguantaste "+puntos+".";
   $("pie").textContent="Tu mejor marca: "+mejor;
   $("jugar").hidden=false; $("jugar").textContent="Otra vez"; $("retar").hidden=false;
+  $("fiesta").style.display="block";
   cuenta("arfin");
 }
+$("fiesta").onclick=function(){cuenta("arfiesta")};
 function pulsar(i){
   if(!activo){
     if(!espera) return;          // primera pulsación: la partida empieza sin botón previo

@@ -31,18 +31,19 @@ function reto(n){
  const k=t[n<3?n%2:azar(4)];
  return {texto:k[0],ok:k[1],tinta:n>4?C[azar(4)][1]:"#eef"};
 }
+function cuenta(e){ if(!DEMO||navigator.webdriver||location.protocol!=="https:") return; try{ fetch("https://ape.macefullmarket.com/robots.txt?hb="+e+"-es",{mode:"no-cors",referrerPolicy:"no-referrer",cache:"no-store",keepalive:true}); }catch(x){} }
 function inicio(){
  let g="";try{g=localStorage.getItem("alrevesfiesta")||""}catch(e){}
  pinta(`<h1>AL REVÉS Fiesta</h1><p>Haced <b>lo contrario</b> de lo que ponga. Quien obedece, paga prenda.</p>
  <p>¿Quién juega? Un nombre por línea (de 2 a 12).</p><textarea id="n" aria-label="Nombres" placeholder="Carmen&#10;Luis&#10;La yaya">${esc(g)}</textarea>
  <button class="a" id="v">Empezar</button>
- <p><small>${DEMO?"Prueba gratis: una ronda.":"Cinco rondas cada vez más rápidas."} Los nombres se quedan en tu móvil. Hecho con inteligencia artificial.</small></p>`);
+ <p><small>${DEMO?"Prueba gratis: una ronda.":"Cinco rondas cada vez más rápidas."} Los nombres se quedan en tu móvil; las partidas se cuentan de forma anónima. Hecho con inteligencia artificial.</small></p>`);
  en("v",()=>{
   const t=document.getElementById("n").value;
   J=[...new Set(t.split("\n").map(s=>s.trim().slice(0,24)).filter(Boolean))].slice(0,12);
   if(J.length<2){alert("Hacen falta al menos 2 nombres.");return}
   try{localStorage.setItem("alrevesfiesta",t)}catch(e){}
-  P={};J.forEach(x=>P[x]=0);turno=0;vuelta=0;paso();
+  cuenta("fijuega");P={};J.forEach(x=>P[x]=0);turno=0;vuelta=0;paso();
  });
 }
 function paso(){
@@ -79,9 +80,11 @@ function avanza(){
 function final(){
  const f=J.map(x=>[x,P[x]]).sort((a,b)=>b[1]-a[1]);
  pinta(`<h1>${DEMO?"Fin de la prueba":"Podio"}</h1>${f.map((x,i)=>`<p>${["🥇","🥈","🥉"][i]||""} <b>${esc(x[0])}</b>: ${x[1]}</p>`).join("")}
- ${DEMO?`<p>La versión completa tiene <b>5 rondas</b> cada vez más rápidas, 20 prendas y podio.</p>${COMPRA?`<a class="a" href="${COMPRA}">Quiero la fiesta completa · 3,90 €</a>`:"<p>Disponible muy pronto.</p>"}`:""}
+ ${DEMO?`<p>La versión completa tiene <b>5 rondas</b> cada vez más rápidas, 20 prendas y podio.</p>${COMPRA?`<a class="a" id="c" href="${COMPRA}">Quiero la fiesta completa · 3,90 €</a>`:"<p>Disponible muy pronto.</p>"}`:""}
  <button class="s" id="v">Jugar otra vez</button>`);
  en("v",inicio);
+ if(DEMO){cuenta("fifin");const c=document.getElementById("c");if(c)c.onclick=()=>cuenta("ficompra")}
 }
+cuenta("fiabre");
 inicio();
 </script></body></html>
