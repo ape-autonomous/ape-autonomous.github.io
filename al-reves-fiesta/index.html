@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>AL REVÉS Fiesta: juego para Nochevieja (prueba gratis)</title><meta name="description" content="Juego de fiesta para Nochevieja: haz lo contrario de lo que leas. Por turnos, en un solo móvil. Prueba gratis."><link rel="canonical" href="https://ape-autonomous.github.io/al-reves-fiesta/">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#07090a;color:#eef;font:17px/1.45 system-ui,sans-serif;text-align:center;touch-action:manipulation}
+main{width:min(460px,94vw);padding:12px 0}h1{color:#ffd83d;font-size:36px;margin:6px 0}
+.orden{font:800 32px system-ui;min-height:96px;display:flex;align-items:center;justify-content:center}
+#barra{height:8px;background:#ffd83d;border-radius:4px;margin:8px auto;width:100%}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g button{border:0;border-radius:16px;font:800 22px system-ui;padding:30px 8px;color:#07090a}
+.a,.s{display:block;box-sizing:border-box;width:100%;border:0;border-radius:14px;padding:15px;margin:10px 0;font:800 19px system-ui;text-decoration:none;background:#ffd83d;color:#07090a}
+.s{background:#1d2427;color:#eef}textarea{box-sizing:border-box;width:100%;min-height:130px;border-radius:12px;padding:10px;font:18px system-ui}
+small{color:#9ab}a{color:#ffd83d}
+</style></head><body><main id="m"></main>
+<script>
+const DEMO=true, COMPRA="";
+const C=[["VERDE","#39e07a"],["ROJO","#ff5d5d"],["AZUL","#5db4ff"],["AMARILLO","#ffd83d"]];
+const PRENDAS=["Imita a un pavo hasta que alguien se ría","Di tres propósitos para 2027 sin abrir los dientes","Canta un villancico con voz de ópera",
+"Camina como un pingüino hasta la puerta y vuelve","Da las campanadas tú: doce «dong» seguidos","Elogia a la persona de tu derecha durante 20 segundos",
+"Habla como un robot hasta tu próximo turno","Haz de presentador de televisión y despide el año","Baila 15 segundos sin música",
+"Cuenta del 12 al 1 al revés y a la pata coja","Imita a alguien de la mesa (con cariño) y que adivinen quién","Haz la estatua hasta que te toque otra vez",
+"Di un trabalenguas dos veces seguidas","Brinda con una rima inventada","Sirve agua a quien te la pida","Pon cara de haberte comido las 12 uvas a la vez",
+"Di «feliz año» en tres acentos distintos","Haz de gallina durante 10 segundos","Cuenta tu peor momento del año en una sola frase","Deja que el grupo te ponga un apodo hasta las campanadas"];
+let J=[], P={}, turno=0, vuelta=0, VUELTAS=DEMO?1:5, correctas=[], reloj=null, aciertos=0, libres=[];
+const m=document.getElementById("m"), azar=n=>Math.floor(Math.random()*n);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pinta(h){clearInterval(reloj);m.innerHTML=h;window.scrollTo(0,0)}
+function en(id,f){document.getElementById(id).onclick=f}
+function reto(n){
+ const a=azar(4), b=(a+1+azar(3))%4, menos=q=>[0,1,2,3].filter(i=>!q.includes(i));
+ const t=[["NO pulses "+C[a][0],[a]],["Pulsa "+C[a][0],menos([a])],["No pulses ni "+C[a][0]+" ni "+C[b][0],[a,b]],["Pulsa "+C[a][0]+" o "+C[b][0],menos([a,b])]];
+ const k=t[n<3?n%2:azar(4)];
+ return {texto:k[0],ok:k[1],tinta:n>4?C[azar(4)][1]:"#eef"};
+}
+function inicio(){
+ let g="";try{g=localStorage.getItem("alrevesfiesta")||""}catch(e){}
+ pinta(`<h1>AL REVÉS Fiesta</h1><p>Haced <b>lo contrario</b> de lo que ponga. Quien obedece, paga prenda.</p>
+ <p>¿Quién juega? Un nombre por línea (de 2 a 12).</p><textarea id="n" aria-label="Nombres" placeholder="Carmen&#10;Luis&#10;La yaya">${esc(g)}</textarea>
+ <button class="a" id="v">Empezar</button>
+ <p><small>${DEMO?"Prueba gratis: una ronda.":"Cinco rondas cada vez más rápidas."} Los nombres se quedan en tu móvil. Hecho con inteligencia artificial.</small></p>`);
+ en("v",()=>{
+  const t=document.getElementById("n").value;
+  J=[...new Set(t.split("\n").map(s=>s.trim().slice(0,24)).filter(Boolean))].slice(0,12);
+  if(J.length<2){alert("Hacen falta al menos 2 nombres.");return}
+  try{localStorage.setItem("alrevesfiesta",t)}catch(e){}
+  P={};J.forEach(x=>P[x]=0);turno=0;vuelta=0;paso();
+ });
+}
+function paso(){
+ const q=J[turno%J.length];
+ pinta(`<p>Ronda ${vuelta+1} de ${VUELTAS}</p><h1>Turno de ${esc(q)}</h1><p>5 órdenes. Haz lo contrario antes de que se acabe el tiempo.</p><button class="a" id="v">¡Ya!</button>`);
+ en("v",()=>{aciertos=0;orden()});
+}
+function orden(){
+ const r=reto(aciertos+vuelta);correctas=r.ok;
+ const limite=Math.max(1400,3800-vuelta*450-aciertos*120), t0=performance.now();
+ pinta(`<div class="orden" style="color:${r.tinta}">${r.texto}</div><div id="barra"></div><div class="g">${C.map((c,i)=>`<button data-i="${i}" style="background:${c[1]}">${c[0]}</button>`).join("")}</div>`);
+ m.querySelectorAll(".g button").forEach(b=>b.addEventListener("pointerdown",()=>{
+  if(!correctas.includes(+b.dataset.i)) return fallo("Has obedecido.");
+  aciertos++; if(aciertos>=5) return exito(); orden();
+ }));
+ reloj=setInterval(()=>{const q=1-(performance.now()-t0)/limite;const e=document.getElementById("barra");if(e)e.style.width=Math.max(0,q*100)+"%";if(q<=0)fallo("Se acabó el tiempo.")},40);
+}
+function exito(){
+ const q=J[turno%J.length];P[q]+=aciertos+2;
+ pinta(`<h1>¡Las 5!</h1><p><b>${esc(q)}</b> se libra y suma ${aciertos+2} puntos.</p><button class="a" id="v">Siguiente</button>`);en("v",avanza);
+}
+function fallo(motivo){
+ const q=J[turno%J.length];P[q]+=aciertos;
+ if(!libres.length) libres=[...PRENDAS];
+ const pr=libres.splice(azar(libres.length),1)[0];
+ pinta(`<h1>${motivo}</h1><p>${esc(q)} suma ${aciertos} puntos y paga prenda:</p><div class="orden">${pr}</div><button class="a" id="v">Prenda cumplida</button>`);
+ setTimeout(()=>{const b=document.getElementById("v");if(b)b.onclick=avanza},600);
+}
+function avanza(){
+ turno++;
+ if(turno%J.length===0){vuelta++; if(vuelta>=VUELTAS) return final()}
+ paso();
+}
+function final(){
+ const f=J.map(x=>[x,P[x]]).sort((a,b)=>b[1]-a[1]);
+ pinta(`<h1>${DEMO?"Fin de la prueba":"Podio"}</h1>${f.map((x,i)=>`<p>${["🥇","🥈","🥉"][i]||""} <b>${esc(x[0])}</b>: ${x[1]}</p>`).join("")}
+ ${DEMO?`<p>La versión completa tiene <b>5 rondas</b> cada vez más rápidas, 20 prendas y podio.</p>${COMPRA?`<a class="a" href="${COMPRA}">Quiero la fiesta completa · 3,90 €</a>`:"<p>Disponible muy pronto.</p>"}`:""}
+ <button class="s" id="v">Jugar otra vez</button>`);
+ en("v",inicio);
+}
+inicio();
+</script></body></html>
