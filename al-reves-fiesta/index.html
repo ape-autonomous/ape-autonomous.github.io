@@ -37,6 +37,7 @@ function inicio(){
  pinta(`<h1>AL REVÉS Fiesta</h1><p>Haced <b>lo contrario</b> de lo que ponga. Quien obedece, paga prenda.</p>
  <p>¿Quién juega? Un nombre por línea (de 2 a 12).</p><textarea id="n" aria-label="Nombres" placeholder="Carmen&#10;Luis&#10;La yaya">${esc(g)}</textarea>
  <button class="a" id="v">Empezar</button>
+ ${DEMO?`<a class="s" href="${COMPRA}">Juego completo, cinco rondas cada vez más rápidas · 3,90 €</a>`:""}
  <p><small>${DEMO?"Prueba gratis: una ronda.":"Cinco rondas cada vez más rápidas."} Los nombres se quedan en tu móvil; las partidas se cuentan de forma anónima. Hecho con inteligencia artificial.</small></p>`);
  en("v",()=>{
   const t=document.getElementById("n").value;

@@ -37,6 +37,7 @@ function inicio(){
  <label for="n">Nombres (uno por línea, mínimo 3)</label><textarea id="n" rows="6" placeholder="Carmen&#10;Luis&#10;La yaya">${esc(S.n.join("\n"))}</textarea>
  <label for="a">Vuestras anécdotas y manías (una por línea, opcional)</label><textarea id="a" rows="5" placeholder="Luis cayéndose a la piscina vestido&#10;La yaya escondiendo el turrón">${esc(S.a)}</textarea>
  <p id="aviso"></p><button id="go">Empezar a jugar</button>
+ ${DEMO?`<a class="b" style="background:#fff" href="${COMPRA}">Juego completo, sin límite y con vuestras anécdotas · 2,90 €</a>`:""}
  ${DEMO?`<small>Prueba gratis: 4 turnos, sin anécdotas propias.</small>`:`<button class="s" id="cero">Poner el marcador a cero</button>`}
  <p><small>Los nombres se quedan en tu móvil: no se envían a ningún sitio. Hecho con ayuda de inteligencia artificial.</small></p>`);
  document.getElementById("go").onclick=()=>{
@@ -88,5 +89,4 @@ function fin(){
 if(DEMO)document.body.insertAdjacentHTML("beforeend",'<p style="text-align:center"><small>¿Quieres venderlo y ganar el 50 %? <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/6395L109218065">Hazte afiliado en Hotmart</a>.</small></p>');
 inicio();
 </script><style>.nv-aviso{clear:both;box-sizing:border-box;max-width:680px;margin:28px auto;padding:14px 16px;border:2px solid #b8860b;border-radius:10px;background:#fff8e6;color:#222;text-align:center;font:16px/1.45 system-ui,sans-serif}.nv-aviso a{color:#7a4b00;font-weight:700}@media print{.nv-aviso{display:none!important}}</style>
-<aside class="nv-aviso">¿Cenáis juntos en Nochevieja? <a href="/juegos-nochevieja/">Juegos de Nochevieja para toda la familia</a></aside>
 </body></html>
