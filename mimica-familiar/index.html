@@ -38,7 +38,7 @@ const save=()=>{try{localStorage.setItem("mf",JSON.stringify(S))}catch(e){}};
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const azar=a=>a[Math.floor(Math.random()*a.length)];
 let reloj=null,hechos=0;
-function pinta(h){clearInterval(reloj);m.innerHTML=h;window.scrollTo(0,0)}
+function pinta(h){clearInterval(reloj);const af=document.getElementById("af");if(af)af.hidden=true;m.innerHTML=h;window.scrollTo(0,0)}
 function inicio(){
  pinta(`<h1>La mímica de tu familia</h1><p>Escribe quién cena esta noche. El móvil reparte pruebas de mímica sobre vosotros.</p>
  <label for="n">Nombres (uno por línea, mínimo 3)</label><textarea id="n" rows="6" placeholder="Carmen&#10;Luis&#10;La yaya">${esc(S.n.join("\n"))}</textarea>
@@ -89,11 +89,12 @@ function tabla(){return S.n.map(x=>[x,S.pts[x]||0]).sort((a,b)=>b[1]-a[1]).map((
 function marcador(){pinta(`<h1>Marcador</h1>${tabla()}<button id="v">Seguir</button>`);document.getElementById("v").onclick=paso}
 function fin(){
  pinta(`<h1>Fin de la prueba</h1>${tabla()}<p>La versión completa no tiene límite de turnos y mezcla <b>vuestras anécdotas</b> entre las pruebas.</p>
- ${COMPRA?`<a class="b" href="${COMPRA}">Quiero el juego completo · 2,90 €</a>`:`<p>La versión completa estará disponible muy pronto.</p>`}
+ ${COMPRA?`<a class="b" href="${COMPRA}">Quiero el juego completo · 2,90 €</a><p><small>Descarga inmediata: PDF con vuestro enlace para jugar en el móvil.</small></p>`:`<p>La versión completa estará disponible muy pronto.</p>`}
  <button class="s" id="v">Volver al inicio</button>`);
  document.getElementById("v").onclick=inicio;
 }
-if(DEMO)document.body.insertAdjacentHTML("beforeend",'<p style="text-align:center"><small>¿Quieres venderlo y ganar el 50 %? <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/6395L109218065">Hazte afiliado en Hotmart</a>.</small></p>');
+if(DEMO)document.body.insertAdjacentHTML("beforeend",'<p id="af" style="text-align:center"><small>¿Quieres venderlo y ganar el 50 %? <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/6395L109218065">Hazte afiliado en Hotmart</a>.</small></p>');
 inicio();
+if(document.getElementById("af"))document.getElementById("af").hidden=false;
 </script><style>.nv-aviso{clear:both;box-sizing:border-box;max-width:680px;margin:28px auto;padding:14px 16px;border:2px solid #b8860b;border-radius:10px;background:#fff8e6;color:#222;text-align:center;font:16px/1.45 system-ui,sans-serif}.nv-aviso a{color:#7a4b00;font-weight:700}@media print{.nv-aviso{display:none!important}}</style>
 </body></html>
