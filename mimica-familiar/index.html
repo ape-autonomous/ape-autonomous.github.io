@@ -44,7 +44,7 @@ function inicio(){
  <label for="n">Nombres (uno por línea, mínimo 3)</label><textarea id="n" rows="6" placeholder="Carmen&#10;Luis&#10;La yaya">${esc(S.n.join("\n"))}</textarea>
  <label for="a">Vuestras anécdotas y manías (una por línea, opcional)</label><textarea id="a" rows="5" placeholder="Luis cayéndose a la piscina vestido&#10;La yaya escondiendo el turrón">${esc(S.a)}</textarea>
  <p id="aviso"></p><button id="go">Empezar a jugar</button>
- ${DEMO?`<a class="b" style="background:#fff" href="${COMPRA}">Juego completo, sin límite y con vuestras anécdotas · 2,90 €</a>`:""}
+ ${DEMO?`<a class="b" style="background:#fff" href="${COMPRA}">Juego completo, sin límite y con vuestras anécdotas · 2,90 € + IVA</a>`:""}
  ${DEMO?`<small>Prueba gratis: 4 turnos, sin anécdotas propias.</small>`:`<button class="s" id="cero">Poner el marcador a cero</button>`}
  <p><small>Los nombres se quedan en tu móvil: no se envían a ningún sitio. Hecho con ayuda de inteligencia artificial.</small></p>`);
  document.getElementById("go").onclick=()=>{
@@ -89,7 +89,7 @@ function tabla(){return S.n.map(x=>[x,S.pts[x]||0]).sort((a,b)=>b[1]-a[1]).map((
 function marcador(){pinta(`<h1>Marcador</h1>${tabla()}<button id="v">Seguir</button>`);document.getElementById("v").onclick=paso}
 function fin(){
  pinta(`<h1>Fin de la prueba</h1>${tabla()}<p>La versión completa no tiene límite de turnos y mezcla <b>vuestras anécdotas</b> entre las pruebas.</p>
- ${COMPRA?`<a class="b" href="${COMPRA}">Quiero el juego completo · 2,90 €</a><p><small>Descarga inmediata: PDF con vuestro enlace para jugar en el móvil.</small></p>`:`<p>La versión completa estará disponible muy pronto.</p>`}
+ ${COMPRA?`<a class="b" href="${COMPRA}">Quiero el juego completo · 2,90 € + IVA</a><p><small>Descarga inmediata: PDF con vuestro enlace para jugar en el móvil.</small></p>`:`<p>La versión completa estará disponible muy pronto.</p>`}
  <button class="s" id="v">Volver al inicio</button>`);
  document.getElementById("v").onclick=inicio;
 }

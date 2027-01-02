@@ -80,7 +80,7 @@ function tabla(){return S.n.map(x=>[x,S.pts[x]||0]).sort((a,b)=>b[1]-a[1]).map((
 function marcador(){pinta(`<h1>Marcador</h1>${tabla()}<button id="v">Seguir</button>`);document.getElementById("v").onclick=paso}
 function fin(){
  pinta(`<h1>Fin de la prueba</h1>${tabla()}<p>La versión completa no tiene límite de turnos y mezcla <b>vuestras anécdotas</b> entre las pruebas.</p>
- ${COMPRA?`<a class="b" href="${COMPRA}">Quiero el juego completo · 2,90 €</a>`:`<p>La versión completa estará disponible muy pronto.</p>`}
+ ${COMPRA?`<a class="b" href="${COMPRA}">Quiero el juego completo · 2,90 € + IVA</a>`:`<p>La versión completa estará disponible muy pronto.</p>`}
  <button class="s" id="v">Volver al inicio</button>`);
  document.getElementById("v").onclick=inicio;
 }
